@@ -53,6 +53,7 @@ internal fun ProSettings() {
             busy = busy,
             onPerk = { feature -> entitlements.showPaywall(feature ?: ProFeature.General, adEligible = false) }
         )
+        DeviceIdRow()
     }
     if (center) CustomerCenterHost { center = false }
 }

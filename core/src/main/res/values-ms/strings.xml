@@ -1073,4 +1073,5 @@
     <string name="trim_guide_extract_body">Ketik untuk mengekstrak bingkai pilihan anda. Kad menunjukkan bilangan dan saiz.</string>
     <string name="setting_trim_guide">Tunjuk panduan semula</string>
     <string name="setting_trim_guide_hint">Papar semula lawatan pantas skrin pemotongan.</string>
+    <string name="pro_device_id">ID peranti</string>
 </resources>

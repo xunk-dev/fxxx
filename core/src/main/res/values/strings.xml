@@ -1076,4 +1076,5 @@
     <string name="trim_guide_extract_body">Tap to extract the frames of your selection. The card shows the count and size.</string>
     <string name="setting_trim_guide">Replay the guide</string>
     <string name="setting_trim_guide_hint">Show the quick tour of the trim screen again.</string>
+    <string name="pro_device_id">Device ID</string>
 </resources>

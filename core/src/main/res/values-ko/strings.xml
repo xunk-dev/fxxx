@@ -1073,4 +1073,5 @@
     <string name="trim_guide_extract_body">탭하면 선택한 구간의 프레임을 추출합니다. 카드에 개수와 크기가 표시됩니다.</string>
     <string name="setting_trim_guide">가이드 다시 보기</string>
     <string name="setting_trim_guide_hint">트림 화면의 빠른 안내를 다시 표시합니다.</string>
+    <string name="pro_device_id">기기 ID</string>
 </resources>

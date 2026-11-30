@@ -1076,4 +1076,5 @@
     <string name="trim_guide_extract_body">منتخب حصے کے فریم نکالنے کے لیے ٹیپ کریں۔ کارڈ تعداد اور سائز دکھاتا ہے۔</string>
     <string name="setting_trim_guide">گائیڈ دوبارہ دیکھیں</string>
     <string name="setting_trim_guide_hint">ٹرم اسکرین کا فوری ٹور دوبارہ دکھائیں۔</string>
+    <string name="pro_device_id">ڈیوائس آئی ڈی</string>
 </resources>

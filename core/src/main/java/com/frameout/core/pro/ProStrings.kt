@@ -42,6 +42,7 @@ object ProStrings {
     fun settingsTitle() = s(R.string.pro_settings_title)
     fun settingsFree() = s(R.string.pro_settings_free)
     fun manage() = s(R.string.pro_manage)
+    fun deviceId() = s(R.string.pro_device_id)
     fun noTrials() = s(R.string.pro_no_trials)
     fun trialsLeft(n: Int) = StringSource.plural(R.plurals.pro_trials_left_n, n, n)
     fun planMonthlyHint() = s(R.string.pro_plan_monthly_hint)

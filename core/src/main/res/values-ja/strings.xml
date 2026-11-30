@@ -1073,4 +1073,5 @@
     <string name="trim_guide_extract_body">タップすると選択範囲のフレームを抽出します。カードに枚数とサイズが表示されます。</string>
     <string name="setting_trim_guide">ガイドをもう一度見る</string>
     <string name="setting_trim_guide_hint">トリミング画面のクイックツアーをもう一度表示します。</string>
+    <string name="pro_device_id">デバイスID</string>
 </resources>

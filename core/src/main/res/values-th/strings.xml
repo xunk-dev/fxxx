@@ -1073,4 +1073,5 @@
     <string name="trim_guide_extract_body">แตะเพื่อแยกเฟรมจากช่วงที่เลือก การ์ดจะแสดงจำนวนและขนาด</string>
     <string name="setting_trim_guide">ดูคำแนะนำอีกครั้ง</string>
     <string name="setting_trim_guide_hint">แสดงทัวร์สั้นๆ ของหน้าจอตัดต่ออีกครั้ง</string>
+    <string name="pro_device_id">รหัสอุปกรณ์</string>
 </resources>

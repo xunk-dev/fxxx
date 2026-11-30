@@ -27,6 +27,8 @@ object RevenueCatSync {
 
     val isActive: Boolean get() = Purchases.isConfigured
 
+    val appUserId: String? get() = if (isActive) Purchases.sharedInstance.appUserID else null
+
     fun configure(context: Context) {
         val key = BuildConfig.REVENUECAT_API_KEY
         if (key.isBlank()) {
