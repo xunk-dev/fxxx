@@ -3,6 +3,7 @@ package com.frameout.core.quality
 import android.content.Context
 import com.frameout.core.util.DetectorHealth
 import com.frameout.core.util.DiagLog
+import com.frameout.core.util.MlKitBoot
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.moduleinstall.ModuleInstall
 import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
@@ -19,6 +20,7 @@ object TextModelHealth {
     val state: StateFlow<TextModelState> = current.asStateFlow()
 
     suspend fun check(context: Context) {
+        MlKitBoot.ensure(context)
         val found = try {
             probe(context.applicationContext)
         } catch (e: CancellationException) {

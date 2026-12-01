@@ -45,6 +45,7 @@ class FrameOutApp : Application(), Configuration.Provider {
         initAppCheck()
         StringSource.init(this)
         com.frameout.core.util.DiagLog.init(this)
+        com.frameout.core.util.MlKitBoot.ensure(this)
         com.frameout.core.quality.ArabicOcr.init(this)
         if (BuildConfig.PLAY_BILLING) AraModelPack.start(this)
         container = AppContainer(this, BuildConfig.PLAY_BILLING)
