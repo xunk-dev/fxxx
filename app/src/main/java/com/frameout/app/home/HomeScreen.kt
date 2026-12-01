@@ -106,7 +106,8 @@ fun HomeScreen(actions: HomeActions) {
     var exportTab by rememberSaveable { mutableIntStateOf(0) }
     var updateMessage by remember { mutableStateOf<String?>(null) }
     val pickers = rememberHomePickers(actions) { quickUri = it }
-    val prefs = remember { (LocalContext.current.applicationContext as FrameOutApp).container.prefs }
+    val appContext = LocalContext.current.applicationContext
+    val prefs = remember(appContext) { (appContext as FrameOutApp).container.prefs }
     val guide = remember { HomeGuideState(prefs) }
     PreferredFrameTheme {
         CompositionLocalProvider(LocalHomeGuide provides guide) {
