@@ -85,8 +85,8 @@ android {
         applicationId = "com.frameout.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 105
-        versionName = "1.0.0"
+        versionCode = providers.gradleProperty("appVersionCode").orElse("105").get().toInt()
+        versionName = providers.gradleProperty("appVersionName").orElse("1.0.0").get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "PLAY_BILLING", storeBuild.toString())
         buildConfigField("long", "INTEGRITY_CLOUD_PROJECT", "${integrityProject}L")
