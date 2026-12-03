@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
@@ -93,10 +92,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) com.frameout.app.icon.AppIconSwitcher.healDuplicates(this, app.container.prefs)
         if (Build.VERSION.SDK_INT >= 26) window.colorMode = android.content.pm.ActivityInfo.COLOR_MODE_DEFAULT
-        enableEdgeToEdge(
-            statusBarStyle = androidx.activity.SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = androidx.activity.SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-        )
+        // Edge-to-edge without androidx.activity's enableEdgeToEdge(): that helper calls the APIs Play Console flags on Android 15
+        // (Window.setStatusBarColor/setNavigationBarColor, LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES). Bars are transparent and the
+        // cutout mode is set in the theme (values*/edge_styles.xml); icon contrast is synced in SyncSystemBars.
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         com.frameout.core.util.LocaleHelper.apply(this, app.container.prefs.language.value)
         if (savedInstanceState == null && !launchedFromHistory(intent)) readIntent(intent)
         app.ads.attach(this)
