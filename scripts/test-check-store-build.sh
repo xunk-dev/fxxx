@@ -57,6 +57,14 @@ workflow continued "      - run: |
 $UPLOAD"
 expect "continued command passes" 0 --root "$WORK/continued"
 
+workflow script_ok "      - run: gradle :app:bundleRelease -PstoreBuild=true --no-daemon
+      - run: python3 scripts/play_api.py publish dist/app.aab alpha 1"
+expect "script publish of store build passes" 0 --root "$WORK/script_ok"
+
+workflow script_bad "      - run: gradle :app:bundleRelease --no-daemon
+      - run: python3 scripts/play_api.py publish dist/app.aab alpha 1"
+expect "script publish without storeBuild fails" 1 --root "$WORK/script_bad"
+
 workflow both "      - run: gradle :app:assembleRelease -PstoreBuild=true -PfreeBuild=true"
 expect "both flags together fail" 1 --root "$WORK/both"
 

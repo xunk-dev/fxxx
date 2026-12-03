@@ -15,9 +15,9 @@ SRC_DIR="${OUT_ROOT}/src"
 mkdir -p "$SRC_DIR" "$OUT_ROOT"
 
 if [ ! -d "$SRC_DIR/ffmpeg" ]; then
-  curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" -o "$SRC_DIR/ffmpeg.tar.xz"
-  curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" -o "$SRC_DIR/ffmpeg.tar.xz.asc"
-  curl -fsSL https://ffmpeg.org/ffmpeg-devel.asc -o "$SRC_DIR/ffmpeg-devel.asc"
+  curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" -o "$SRC_DIR/ffmpeg.tar.xz"
+  curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" -o "$SRC_DIR/ffmpeg.tar.xz.asc"
+  curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 https://ffmpeg.org/ffmpeg-devel.asc -o "$SRC_DIR/ffmpeg-devel.asc"
   FFMPEG_KEY_FINGERPRINT="FCF986EA15E6E293A5644F10B4322F04D67658D8"
   ACTUAL_FINGERPRINT="$(gpg --batch --show-keys --with-colons "$SRC_DIR/ffmpeg-devel.asc" | awk -F: '$1 == "fpr" {print $10; exit}')"
   test "$ACTUAL_FINGERPRINT" = "$FFMPEG_KEY_FINGERPRINT"
@@ -30,15 +30,15 @@ printf '%s\n' "$FFMPEG_VERSION" > "$OUT_ROOT/FFMPEG_VERSION.txt"
 
 DAV1D_BASE="https://downloads.videolan.org/pub/videolan/dav1d/${DAV1D_VERSION}"
 if [ ! -d "$SRC_DIR/dav1d" ]; then
-  curl -fsSL "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz" -o "$SRC_DIR/dav1d.tar.xz"
-  curl -fsSL "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz.sha256" -o "$SRC_DIR/dav1d.tar.xz.sha256"
+  curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz" -o "$SRC_DIR/dav1d.tar.xz"
+  curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz.sha256" -o "$SRC_DIR/dav1d.tar.xz.sha256"
   ACTUAL_DAV1D_SHA256="$(sha256sum "$SRC_DIR/dav1d.tar.xz" | awk '{print $1}')"
   PUBLISHED_DAV1D_SHA256="$(awk '{print $1; exit}' "$SRC_DIR/dav1d.tar.xz.sha256")"
   test "$ACTUAL_DAV1D_SHA256" = "$PUBLISHED_DAV1D_SHA256"
   if [ -n "$DAV1D_SHA256" ]; then
     test "$ACTUAL_DAV1D_SHA256" = "$DAV1D_SHA256"
   else
-    curl -fsSL "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz.asc" -o "$SRC_DIR/dav1d.tar.xz.asc"
+    curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "$DAV1D_BASE/dav1d-${DAV1D_VERSION}.tar.xz.asc" -o "$SRC_DIR/dav1d.tar.xz.asc"
     DAV1D_GNUPGHOME="$SRC_DIR/dav1d-gnupg"
     rm -rf "$DAV1D_GNUPGHOME"; mkdir -m 700 "$DAV1D_GNUPGHOME"
     for keyserver in hkps://keyserver.ubuntu.com hkps://pgp.mit.edu; do
@@ -46,7 +46,7 @@ if [ ! -d "$SRC_DIR/dav1d" ]; then
       gpg --homedir "$DAV1D_GNUPGHOME" --batch --list-keys "$DAV1D_KEY_FINGERPRINT" >/dev/null 2>&1 && break
     done
     if ! gpg --homedir "$DAV1D_GNUPGHOME" --batch --list-keys "$DAV1D_KEY_FINGERPRINT" >/dev/null 2>&1; then
-      curl -fsSL "https://download.videolan.org/pub/keys/${DAV1D_KEY_FINGERPRINT: -16}.asc" -o "$SRC_DIR/dav1d-key.asc" || true
+      curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 600 "https://download.videolan.org/pub/keys/${DAV1D_KEY_FINGERPRINT: -16}.asc" -o "$SRC_DIR/dav1d-key.asc" || true
       gpg --homedir "$DAV1D_GNUPGHOME" --batch --import "$SRC_DIR/dav1d-key.asc" || true
     fi
     if ! gpg --homedir "$DAV1D_GNUPGHOME" --batch --list-keys "$DAV1D_KEY_FINGERPRINT" >/dev/null 2>&1; then

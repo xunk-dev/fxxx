@@ -5,10 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     env:
       HAS_KEYSTORE_SECRET: ${{ secrets.KEYSTORE_BASE64 != '' }}
       HAS_CERT_SECRET: ${{ secrets.CERT_SHA256 != '' }}

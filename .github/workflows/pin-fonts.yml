@@ -18,7 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Generate lock files
-        run: bash scripts/pin-fonts.sh "${{ github.event.inputs.plex_tag }}" "${{ github.event.inputs.fonttools_version }}"
+        env:
+          PLEX_TAG: ${{ github.event.inputs.plex_tag }}
+          FONTTOOLS_VERSION: ${{ github.event.inputs.fonttools_version }}
+        run: bash scripts/pin-fonts.sh "$PLEX_TAG" "$FONTTOOLS_VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: font-locks

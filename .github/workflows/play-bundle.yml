@@ -10,11 +10,15 @@ concurrency:
   group: play-bundle
   cancel-in-progress: false
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     environment: release-signing
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      version_code: ${{ steps.version.outputs.code }}
+      version_name: ${{ steps.version.outputs.name }}
     env:
       HAS_KEYSTORE_SECRET: ${{ secrets.KEYSTORE_BASE64 != '' }}
     steps:
@@ -24,8 +28,9 @@ jobs:
       - name: Remove stale files
         run: bash scripts/remove-stale-files.sh
       - name: Install Play API client
-        run: pip install --quiet google-api-python-client google-auth
+        run: pip install --quiet "google-api-python-client>=2,<3" "google-auth>=2,<3" "google-auth-httplib2>=0.2,<1"
       - name: Resolve next version code from Google Play
+        id: version
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -33,6 +38,10 @@ jobs:
           FLOOR=$(grep -oE 'orElse\("[0-9]+"\)\.get\(\)\.toInt' app/build.gradle.kts | grep -oE '[0-9]+' | head -1)
           CODE=$(python3 scripts/play_api.py next-code "$FLOOR")
           NAME=$(grep -oE 'appVersionName"\)\.orElse\("[^"]+"' app/build.gradle.kts | grep -oE '[0-9][^"]*' | head -1)
+          test -n "$CODE"
+          test -n "$NAME"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "VERSION_CODE=$CODE" >> "$GITHUB_ENV"
           echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
           echo "Next versionCode: $CODE ($NAME)"
@@ -53,6 +62,18 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
           echo "HAS_KEYSTORE=true" >> "$GITHUB_ENV"
+      - name: Require signing configuration
+        run: |
+          test "${HAS_KEYSTORE:-}" = "true"
+          test -n "${KEYSTORE_PASSWORD:-}"
+          test -n "${KEY_ALIAS:-}"
+          test -n "${KEY_PASSWORD:-}"
+          test -n "${CERT_SHA256:-}"
+        env:
+          CERT_SHA256: ${{ secrets.PLAY_CERT_SHA256 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       - name: Check FFmpeg is LGPL-only (no GPL or nonfree flags)
         run: |
           bash scripts/test-check-ffmpeg-license.sh
@@ -78,18 +99,6 @@ jobs:
           ls -R core/schemas
       - name: Unit tests
         run: gradle :engine:test :core:test :codecpack:test --no-daemon
-      - name: Require signing configuration
-        run: |
-          test "${HAS_KEYSTORE:-}" = "true"
-          test -n "${KEYSTORE_PASSWORD:-}"
-          test -n "${KEY_ALIAS:-}"
-          test -n "${KEY_PASSWORD:-}"
-          test -n "${CERT_SHA256:-}"
-        env:
-          CERT_SHA256: ${{ secrets.PLAY_CERT_SHA256 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       - name: Fetch Arabic OCR model for the asset pack
         run: ARA_DEST=ara_model/src/main/assets/tessdata/ara.traineddata bash scripts/fetch-ara-model.sh
       - name: Check fonts
@@ -118,30 +127,48 @@ jobs:
           ADMOB_BANNER_ID: ${{ secrets.LIBRARY_BANNER }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.AFTER_EXPORT }}
           ADMOB_REWARDED_ID: ${{ secrets.UNLOCK_FEATURE }}
-        run: gradle :app:bundleRelease -PstoreBuild=true -PadsEnabled=true -PappVersionCode=$VERSION_CODE -PappVersionName=$VERSION_NAME --no-daemon
+        run: gradle :app:bundleRelease -PstoreBuild=true -PadsEnabled=true -PappVersionCode="$VERSION_CODE" -PappVersionName="$VERSION_NAME" --no-daemon
       - name: Verify the built bundle is a store build
         run: bash scripts/check-store-build.sh --built
       - name: Collect bundle
         run: |
           mkdir -p dist
           cp app/build/outputs/bundle/release/*.aab dist/
+          cp app/build/outputs/mapping/release/mapping.txt dist/ 2>/dev/null || echo "::warning::mapping.txt not found"
           (cd dist && sha256sum *.aab > SHA256SUMS)
-      - name: Dry-run upload to Play (validate without publishing)
-        env:
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: python3 scripts/play_api.py dry-run dist/*.aab alpha "$VERSION_CODE"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: frameout-play-bundle
           path: dist/*
-      - name: Upload bundle to Google Play closed testing track
-        uses: r0adkll/upload-google-play@v1.1.5
+          if-no-files-found: error
+      - name: Remove signing key
+        if: always()
+        run: rm -f app/release.keystore
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: release-signing
+    permissions:
+      contents: write
+    env:
+      VERSION_CODE: ${{ needs.build.outputs.version_code }}
+      VERSION_NAME: ${{ needs.build.outputs.version_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.frameout.app
-          releaseFiles: dist/*.aab
-          track: alpha
-          status: completed
+          name: frameout-play-bundle
+          path: dist
+      - name: Verify bundle checksum
+        run: cd dist && sha256sum -c SHA256SUMS
+      - name: Install Play API client
+        run: pip install --quiet "google-api-python-client>=2,<3" "google-auth>=2,<3" "google-auth-httplib2>=0.2,<1"
+      - name: Publish bundle to Google Play closed testing track
+        timeout-minutes: 35
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: python3 scripts/play_api.py publish dist/*.aab alpha "$VERSION_CODE"
       - name: Tag this build
         run: |
           TAG="v${VERSION_NAME}-build${VERSION_CODE}"

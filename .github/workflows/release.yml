@@ -12,6 +12,7 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     environment: release-signing
     permissions:
       contents: write
@@ -112,8 +113,10 @@ jobs:
         run: bash scripts/recompress-apk.sh
       - name: Check 16KB APK alignment
         run: |
+          ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -name zipalign -type f | sort -V | tail -1)"
+          test -x "$ZIPALIGN"
           for apk in app/build/outputs/apk/release/*.apk; do
-            zipalign -c -P 16 -v 4 "$apk"
+            "$ZIPALIGN" -c -P 16 -v 4 "$apk"
           done
       - name: Check APK permissions
         run: bash scripts/check-apk-permissions.sh
@@ -125,6 +128,9 @@ jobs:
           find app/build/outputs/apk -name "*.apk" -type f -exec cp {} dist/ \;
           (cd dist && sha256sum *.apk > SHA256SUMS && sha256sum -c SHA256SUMS)
           ls -la dist/
+      - name: Remove signing key
+        if: always()
+        run: rm -f app/release.keystore
       - name: Attest build provenance
         uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
         with:

@@ -17,7 +17,7 @@ from pathlib import Path
 
 mode, root = sys.argv[1], Path(sys.argv[2])
 release = re.compile(r"(assemble|bundle|package)Release")
-upload = re.compile(r"upload-google-play|androidpublisher|fastlane\s+supply")
+upload = re.compile(r"upload-google-play|androidpublisher|fastlane\s+supply|play_api\.py\s+publish")
 errors = []
 
 
