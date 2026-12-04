@@ -48,6 +48,7 @@ object FaceScanner {
     private class Candidate(val rect: PxRect, val face: Face, val zoomed: Boolean, val fromTile: Boolean)
 
     private val detector: FaceDetector by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         FaceDetection.getClient(
             FaceDetectorOptions.Builder()
                 .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
@@ -133,12 +134,12 @@ object FaceScanner {
             result
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             report(e)
             noteFailure()
             null
         } finally {
-            if (argb !== source) argb.recycle()
+            if (argb !== source) argb.releaseWhenIdle()
         }
     }
 
@@ -161,7 +162,7 @@ object FaceScanner {
             }
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             report(e)
         }
         return SmartZoom.suppress(found, { it.rect }).filter { extra ->
@@ -181,7 +182,7 @@ object FaceScanner {
                 closeUp(argb, regions, c)
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 report(e)
                 null
             }
@@ -242,7 +243,7 @@ object FaceScanner {
         return clamp(PxRect(box.left, box.top, box.width(), box.height()), width, height)
     }
 
-    private fun report(e: Exception) {
+    private fun report(e: Throwable) {
         val line = "${e.javaClass.simpleName}: ${e.message}"
         if (line == lastFailure) return
         lastFailure = line

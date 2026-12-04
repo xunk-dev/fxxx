@@ -30,6 +30,19 @@ class DetectorRunTest {
     }
 
     @Test
+    fun nativeErrorsAreIsolatedLikeExceptions() = runBlocking {
+        val reported = ArrayList<String>()
+        val run = detectors(3, reported)
+        run.step("a") { listOf(hit) }
+        run.step("pose") { throw UnsatisfiedLinkError("native lib missing") }
+        run.step("c") { emptyList() }
+        val outcome = run.outcome()
+        assertEquals(listOf("pose"), outcome.failed)
+        assertEquals(listOf(hit), outcome.hits)
+        assertEquals(listOf("pose"), reported)
+    }
+
+    @Test
     fun oneFailureKeepsTheRestAndNamesTheDetector() = runBlocking {
         val reported = ArrayList<String>()
         val run = detectors(3, reported)

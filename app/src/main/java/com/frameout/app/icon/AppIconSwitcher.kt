@@ -68,6 +68,8 @@ object AppIconSwitcher {
             Thread.sleep(350)
             sync(app, prefs)
             Thread.sleep(150)
+            com.frameout.core.util.DiagLog.append("icon", "detach: switching icon to $target and ending the process on purpose")
+            com.frameout.core.util.DiagLog.flush()
             Process.killProcess(Process.myPid())
         }
     }

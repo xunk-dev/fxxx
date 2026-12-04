@@ -23,6 +23,7 @@ object FaceOutline {
     private val gate = Semaphore(1)
 
     private val detector by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         FaceDetection.getClient(
             FaceDetectorOptions.Builder()
                 .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
@@ -57,8 +58,8 @@ object FaceOutline {
         } catch (e: Throwable) {
             null
         } finally {
-            if (work !== crop && !work.isRecycled) work.recycle()
-            if (!crop.isRecycled && crop !== source) crop.recycle()
+            if (work !== crop && !work.isRecycled) work.releaseWhenIdle()
+            if (!crop.isRecycled && crop !== source) crop.releaseWhenIdle()
         }
     }
 

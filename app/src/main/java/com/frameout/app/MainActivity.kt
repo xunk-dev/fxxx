@@ -55,6 +55,12 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(
+            com.frameout.core.util.LocaleHelper.apply(newBase, com.frameout.core.prefs.AppPrefs.peekLanguage(newBase))
+        )
+    }
+
     override fun onStart() {
         super.onStart()
         internalLaunch = false

@@ -6,6 +6,7 @@ import com.frameout.core.quality.FaceScanner
 import com.frameout.core.quality.SmartZoom
 import com.frameout.core.quality.ZoomScan
 import com.frameout.core.quality.await
+import com.frameout.core.quality.releaseWhenIdle
 import com.frameout.core.quality.ArabicOcr
 import com.frameout.core.util.DetectorHealth
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
@@ -31,10 +32,12 @@ object ContentFilter {
     private val faceKinds = setOf(ContentDetector.Face, ContentDetector.Smile, ContentDetector.Group)
 
     private val labeler by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         ImageLabeling.getClient(ImageLabelerOptions.Builder().setConfidenceThreshold(ContentMatcher.LABEL_FLOOR).build())
     }
-    private val text by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    private val text by lazy { com.frameout.core.util.MlKitBoot.ready(); TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     private val codes by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build())
     }
 
@@ -45,7 +48,7 @@ object ContentFilter {
         try {
             evaluate(argb, spec, tags)
         } finally {
-            if (argb !== source) argb.recycle()
+            if (argb !== source) argb.releaseWhenIdle()
         }
     }
 
@@ -129,7 +132,7 @@ object ContentFilter {
         val small = if (scale >= 1f) source else Bitmap.createScaledBitmap(source, (source.width * scale).toInt().coerceAtLeast(MIN_SIDE), (source.height * scale).toInt().coerceAtLeast(MIN_SIDE), true)
         if (small.config == Bitmap.Config.ARGB_8888) return small
         val copy = small.copy(Bitmap.Config.ARGB_8888, false)
-        if (small !== source) small.recycle()
+        if (small !== source) small.releaseWhenIdle()
         return copy
     }
 
@@ -137,7 +140,7 @@ object ContentFilter {
         text.process(image).await().text
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Throwable) {
         if (!ArabicOcr.ready()) throw e
         DetectorHealth.failed("content-text-latin", e)
         ""
@@ -147,7 +150,7 @@ object ContentFilter {
         block()
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Throwable) {
         DetectorHealth.failed(name, e)
         null
     }

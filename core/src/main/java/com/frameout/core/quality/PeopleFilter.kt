@@ -29,6 +29,7 @@ object PeopleFilter {
     private val gate = Semaphore(1)
 
     private val faces by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         FaceDetection.getClient(
             FaceDetectorOptions.Builder()
                 .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
@@ -37,6 +38,7 @@ object PeopleFilter {
         )
     }
     private val pose by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         PoseDetection.getClient(PoseDetectorOptions.Builder().setDetectorMode(PoseDetectorOptions.SINGLE_IMAGE_MODE).build())
     }
     suspend fun containsPerson(source: Bitmap, includeBody: Boolean = true): Boolean =
@@ -59,8 +61,8 @@ object PeopleFilter {
             }
             PeopleRule.verdict(faceCount, posed, true)
         } finally {
-            if (argb !== small) argb.recycle()
-            if (small !== source) small.recycle()
+            if (argb !== small) argb.releaseWhenIdle()
+            if (small !== source) small.releaseWhenIdle()
         }
     }
 
@@ -68,7 +70,7 @@ object PeopleFilter {
         block()
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Throwable) {
         com.frameout.core.util.DetectorHealth.failed(name, e)
         null
     }

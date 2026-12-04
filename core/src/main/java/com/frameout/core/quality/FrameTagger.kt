@@ -42,9 +42,11 @@ object FrameTagger {
     private val gate = Semaphore(1)
 
     private val labeler by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         ImageLabeling.getClient(ImageLabelerOptions.Builder().setConfidenceThreshold(LABEL_CONFIDENCE).build())
     }
     private val objects by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         ObjectDetection.getClient(
             ObjectDetectorOptions.Builder()
                 .setDetectorMode(ObjectDetectorOptions.SINGLE_IMAGE_MODE)
@@ -53,11 +55,13 @@ object FrameTagger {
                 .build()
         )
     }
-    private val text by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    private val text by lazy { com.frameout.core.util.MlKitBoot.ready(); TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     private val barcodes by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build())
     }
     private val pose by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         PoseDetection.getClient(PoseDetectorOptions.Builder().setDetectorMode(PoseDetectorOptions.SINGLE_IMAGE_MODE).build())
     }
 
@@ -101,7 +105,7 @@ object FrameTagger {
         try {
             return runDetectors(key, argb)
         } finally {
-            if (argb !== source) argb.recycle()
+            if (argb !== source) argb.releaseWhenIdle()
         }
     }
 
@@ -132,8 +136,8 @@ object FrameTagger {
             text.process(image).await()
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            failure = e
+        } catch (e: Throwable) {
+            failure = e as? Exception ?: Exception(e)
             TextModelHealth.noteFailure(e)
             null
         }
@@ -151,7 +155,7 @@ object FrameTagger {
         labeler.process(image).await()
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Throwable) {
         DetectorHealth.failed("labels", e)
         emptyList()
     }
@@ -184,7 +188,7 @@ object FrameTagger {
             }
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             DetectorHealth.failed("zoom", e)
         }
         return out

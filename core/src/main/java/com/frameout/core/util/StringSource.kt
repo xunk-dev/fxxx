@@ -14,12 +14,12 @@ object StringSource {
     }
 
     fun get(id: Int, vararg args: Any): String {
-        val resources = resourcesFor(Locale.getDefault()) ?: return ""
+        val resources = resourcesFor(LocaleHelper.activeLocale()) ?: return ""
         return if (args.isEmpty()) resources.getString(id) else resources.getString(id, *args)
     }
 
     fun plural(id: Int, count: Int, vararg args: Any): String {
-        val resources = resourcesFor(Locale.getDefault()) ?: return ""
+        val resources = resourcesFor(LocaleHelper.activeLocale()) ?: return ""
         return resources.getQuantityString(id, count, *args)
     }
 

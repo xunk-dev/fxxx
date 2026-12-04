@@ -25,8 +25,9 @@ object TextScanner {
     const val DETECTORS = 2
     private val gate = Semaphore(1)
 
-    internal val recognizer by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    internal val recognizer by lazy { com.frameout.core.util.MlKitBoot.ready(); TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     private val barcodes by lazy {
+        com.frameout.core.util.MlKitBoot.ready()
         BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build())
     }
 
@@ -59,7 +60,7 @@ object TextScanner {
             if (!attempt("barcodes") { readCodes(image, work.width, work.height, out) }) failed += "barcodes"
             TextScanResult(out, failed)
         } finally {
-            work.recycle()
+            work.releaseWhenIdle()
         }
     }
 
@@ -69,8 +70,8 @@ object TextScanner {
             readLatin(image, w, h, out)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            failure = e
+        } catch (e: Throwable) {
+            failure = e as? Exception ?: Exception(e)
         }
         val base = (out.maxOfOrNull { it.line } ?: -1) + 1
         ArabicOcr.read(work).forEach { out += ScannedWord(it.text, it.box, base + it.line) }
@@ -108,7 +109,7 @@ object TextScanner {
         true
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Throwable) {
         DetectorHealth.failed(name, e)
         if (name == "text") TextModelHealth.noteFailure(e)
         false

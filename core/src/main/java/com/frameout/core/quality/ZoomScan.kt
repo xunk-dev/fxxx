@@ -11,7 +11,7 @@ import com.frameout.core.util.safeCoerceIn
 
 internal class ZoomCrop(val bitmap: Bitmap, val scale: Float, private val owned: Boolean = true) {
     fun release() {
-        if (owned && !bitmap.isRecycled) bitmap.recycle()
+        if (owned && !bitmap.isRecycled) bitmap.releaseWhenIdle()
     }
 }
 
@@ -46,7 +46,7 @@ internal object ZoomScan {
         if (scale <= 1.01f) return ZoomCrop(piece, 1f, owned)
         val up = Bitmap.createScaledBitmap(piece, (piece.width * scale).roundToInt(), (piece.height * scale).roundToInt(), true)
         if (up === piece) return ZoomCrop(piece, 1f, owned)
-        if (owned) piece.recycle()
+        if (owned) piece.releaseWhenIdle()
         return ZoomCrop(up, scale)
     }
 

@@ -11,6 +11,9 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import android.graphics.Bitmap
+import java.util.concurrent.Executor
+import java.util.concurrent.atomic.AtomicInteger
 
 class DetectorTimeout(what: String = "detector") : Exception("$what timed out")
 
@@ -32,10 +35,30 @@ internal suspend fun scanBudgetLeft(): Long? = coroutineContext[ScanDeadline]?.r
 
 private class Held<T>(val value: T)
 
+/**
+ * Counts ML Kit tasks that are still running, including ones whose caller already timed out.
+ * A bitmap handed to ML Kit must not be recycled while a task may still read it.
+ */
+internal object NativeInFlight {
+    private val count = AtomicInteger()
+    fun begin() { count.incrementAndGet() }
+    fun end() { count.decrementAndGet() }
+    fun busy(): Boolean = count.get() > 0
+}
+
+/** Recycles the bitmap only when no ML Kit task is running; otherwise leaves it to the GC. */
+internal fun Bitmap.releaseWhenIdle() {
+    if (!isRecycled && !NativeInFlight.busy()) recycle()
+}
+
+private val directExecutor = Executor { it.run() }
+
 internal suspend fun <T> Task<T>.await(timeoutMs: Long = DETECTOR_TIMEOUT_MS): T {
     val left = scanBudgetLeft()
     if (left != null && left <= 0L) throw DetectorTimeout("scan budget")
     val limit = if (left == null) timeoutMs else minOf(timeoutMs, left)
+    NativeInFlight.begin()
+    addOnCompleteListener(directExecutor) { NativeInFlight.end() }
     return withContext(NonCancellable) {
         val held = withTimeoutOrNull(limit) {
             suspendCancellableCoroutine<Held<T>> { cont ->

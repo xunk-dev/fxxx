@@ -14,7 +14,7 @@ class FrameGrabber(private val context: Context, private val uri: Uri) {
     private val lock = Any()
     private var retriever: MediaMetadataRetriever? = null
     private var systemPath: Boolean? = null
-    private var closed = false
+    @Volatile private var closed = false
     private val exact = ExactFrameDecoder(context, uri)
 
     suspend fun grab(positionMs: Long, knownPtsUs: Long? = null): Bitmap? {
@@ -30,11 +30,22 @@ class FrameGrabber(private val context: Context, private val uri: Uri) {
     }
 
     fun close() {
-        exact.close()
-        synchronized(lock) {
-            closed = true
-            retriever?.let { runCatching { it.release() } }
-            retriever = null
+        if (closed) return
+        closed = true
+        // Callers close from the main thread (DisposableEffect). Waiting on a decode that holds the
+        // lock could block it long enough for an ANR, so the actual release happens off the main thread.
+        val release = Runnable {
+            exact.close()
+            synchronized(lock) {
+                retriever?.let { runCatching { it.release() } }
+                retriever = null
+            }
+        }
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            runCatching { kotlin.concurrent.thread(name = "frame-grabber-close", isDaemon = true) { release.run() } }
+                .onFailure { release.run() }
+        } else {
+            release.run()
         }
     }
 

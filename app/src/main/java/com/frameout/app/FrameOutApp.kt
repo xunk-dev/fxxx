@@ -29,8 +29,18 @@ class FrameOutApp : Application(), Configuration.Provider {
     lateinit var ads: com.frameout.app.ads.AdsHub
         private set
 
+    // ML Kit declares its own process (":mlkit_acceleration_mini_benchmark"). Application.onCreate runs in
+    // every process, so without this guard billing, ads, WorkManager nudges and the ML Kit health check
+    // were all started a second time there.
+    private fun isMainProcess(): Boolean {
+        val name = if (android.os.Build.VERSION.SDK_INT >= 28) getProcessName()
+        else runCatching { java.io.File("/proc/self/cmdline").readText().trim('\u0000', ' ') }.getOrNull()
+        return name == null || name == packageName
+    }
+
     override fun onCreate() {
         super.onCreate()
+        if (!isMainProcess()) return
         initServices()
         initBilling()
         initSecurity()
@@ -41,10 +51,12 @@ class FrameOutApp : Application(), Configuration.Provider {
     }
 
     private fun initServices() {
+        com.frameout.core.util.LocaleHelper.apply(this, com.frameout.core.prefs.AppPrefs.peekLanguage(this))
         com.frameout.app.push.Push.init(this)
         initAppCheck()
         StringSource.init(this)
         com.frameout.core.util.DiagLog.init(this)
+        com.frameout.core.util.ExitReasonLog.record(this)
         com.frameout.core.util.MlKitBoot.ensure(this)
         com.frameout.core.quality.ArabicOcr.init(this)
         if (BuildConfig.PLAY_BILLING) AraModelPack.start(this)

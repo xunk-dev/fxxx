@@ -5,10 +5,10 @@ import java.util.Locale
 
 object FrameStrings : FrameStringsExtra() {
     fun lang(): String = AppLang.current()
-    fun isAr(): Boolean = Locale.getDefault().language.startsWith("ar")
-    fun isFa(): Boolean = Locale.getDefault().language.startsWith("fa")
-    fun isUr(): Boolean = Locale.getDefault().language.startsWith("ur")
-    fun isCkb(): Boolean = Locale.getDefault().language.startsWith("ckb")
+    fun isAr(): Boolean = LocaleHelper.activeLocale().language.startsWith("ar")
+    fun isFa(): Boolean = LocaleHelper.activeLocale().language.startsWith("fa")
+    fun isUr(): Boolean = LocaleHelper.activeLocale().language.startsWith("ur")
+    fun isCkb(): Boolean = LocaleHelper.activeLocale().language.startsWith("ckb")
     fun sep(): String = if (isAr() || isFa() || isUr() || isCkb()) " — " else " · "
     fun appName() = s(R.string.app_name)
     fun estimate(frameCount: Int, sizeMb: String) = StringSource.plural(R.plurals.estimate, frameCount, frameCount, sizeMb)

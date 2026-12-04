@@ -1,7 +1,6 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -repackageclasses ''
 -allowaccessmodification
--overloadaggressively
 
 -dontwarn androidx.media3.**
 
@@ -45,6 +44,18 @@
     public static void checkExpressionValueIsNotNull(...);
 }
 
+# Bundled ML Kit (pose, object detection) loads libxeno_native.so, whose JNI_OnLoad registers natives by
+# class name and signature. If R8 renames or removes those classes the process aborts at load
+# ("Failed during native method registration"), so keep them and every class named in a native signature.
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+-keep class com.google.mlkit.vision.pose.** { *; }
+-keep class com.google.mlkit.vision.objects.** { *; }
+-keep class com.google.android.libraries.vision.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_pose.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_object_detection.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_common.** { *; }
 -keep class com.google.mlkit.common.** { *; }
 -keep class com.google.mlkit.vision.common.** { *; }
 -keep class com.google.android.odml.image.** { *; }

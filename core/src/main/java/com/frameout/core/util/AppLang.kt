@@ -23,5 +23,5 @@ object AppLang {
         return if (normalized in supported) normalized else "en"
     }
 
-    fun current(): String = of(Locale.getDefault().toLanguageTag())
+    fun current(): String = of(LocaleHelper.activeLocale().toLanguageTag())
 }

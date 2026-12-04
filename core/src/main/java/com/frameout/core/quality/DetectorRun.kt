@@ -31,7 +31,7 @@ class DetectorRun(private val total: Int, private val report: (String, Throwable
             hits += e.hits
             failed += name
             report(name, e.cause ?: e)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             failed += name
             report(name, e)
         }
