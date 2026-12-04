@@ -44,12 +44,13 @@
     public static void checkExpressionValueIsNotNull(...);
 }
 
-# Bundled ML Kit (pose, object detection) loads libxeno_native.so, whose JNI_OnLoad registers natives by
-# class name and signature. If R8 renames or removes those classes the process aborts at load
-# ("Failed during native method registration"), so keep them and every class named in a native signature.
--keepclasseswithmembernames,includedescriptorclasses class * {
+-keepclasseswithmembers,includedescriptorclasses class * {
     native <methods>;
 }
+-keep class com.google.** { *; }
+-keep interface com.google.** { *; }
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.common.internal.** { *; }
 -keep class com.google.mlkit.vision.pose.** { *; }
 -keep class com.google.mlkit.vision.objects.** { *; }
 -keep class com.google.android.libraries.vision.** { *; }
@@ -61,7 +62,17 @@
 -keep class com.google.android.odml.image.** { *; }
 -keep class * implements com.google.firebase.components.ComponentRegistrar { *; }
 -keep class com.google.firebase.components.** { *; }
+-keep class com.google.android.libraries.** { *; }
+-keep class com.google.android.apps.** { *; }
+-keep class com.google.mediapipe.** { *; }
+-keep class com.google.android.gms.internal.mlkit_** { *; }
+-keep class com.google.android.gms.vision.** { *; }
+-keep class com.google.android.gms.tflite.** { *; }
+-keep class org.tensorflow.lite.** { *; }
+-keep class com.google.protobuf.** { *; }
 -dontwarn com.google.mlkit.**
+-dontwarn com.google.android.libraries.**
+-dontwarn com.google.android.apps.**
 -keep class com.googlecode.tesseract.android.** { *; }
 -dontwarn com.googlecode.tesseract.android.**
 

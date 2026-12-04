@@ -167,6 +167,7 @@ android {
     androidResources {
         localeFilters += listOf("en", "ar", "tr", "ru", "fa", "ckb", "ur", "fr", "pt", "hi", "ko", "ja", "zh", "zh-rTW", "de", "ro", "es", "uk", "it", "nb", "ms", "id", "in", "bn", "th", "vi", "nl", "pl", "sv", "fil", "cs")
     }
+    bundle { language { enableSplit = false } }
     if (storeBuild) {
         assetPacks += listOf(":ara_model")
     }
@@ -176,15 +177,11 @@ android {
     }
     packaging {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            excludes += "META-INF/*.kotlin_module"
-            excludes += "META-INF/LICENSE*"
-            excludes += "META-INF/NOTICE*"
-            excludes += "META-INF/*.version"
-            excludes += "META-INF/DEPENDENCIES"
-            excludes += "META-INF/INDEX.LIST"
-            excludes += "DebugProbesKt.bin"
-            excludes += "kotlin-tooling-metadata.json"
+            excludes += listOf(
+                "/META-INF/{AL2.0,LGPL2.1}", "META-INF/*.kotlin_module", "META-INF/LICENSE*", "META-INF/NOTICE*",
+                "META-INF/*.version", "META-INF/DEPENDENCIES", "META-INF/INDEX.LIST", "DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json"
+            )
         }
         jniLibs {
             useLegacyPackaging = true
