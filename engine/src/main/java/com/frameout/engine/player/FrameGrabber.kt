@@ -32,8 +32,6 @@ class FrameGrabber(private val context: Context, private val uri: Uri) {
     fun close() {
         if (closed) return
         closed = true
-        // Callers close from the main thread (DisposableEffect). Waiting on a decode that holds the
-        // lock could block it long enough for an ANR, so the actual release happens off the main thread.
         val release = Runnable {
             exact.close()
             synchronized(lock) {

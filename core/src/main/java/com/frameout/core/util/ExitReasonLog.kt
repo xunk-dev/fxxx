@@ -5,7 +5,6 @@ import android.app.ApplicationExitInfo
 import android.content.Context
 import android.os.Build
 
-/** Logs why the previous process died (native crash, OOM kill, ANR, self kill...) into the diagnostic log. */
 object ExitReasonLog {
     fun record(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return

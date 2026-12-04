@@ -13,7 +13,6 @@ object MlKitBoot {
         init(app)
     }
 
-    /** Call before any ML Kit getClient(): re-initializes if the context was never set. */
     fun ready() {
         if (isInitialized()) return
         appContext?.let { init(it) }

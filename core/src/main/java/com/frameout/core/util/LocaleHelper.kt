@@ -7,10 +7,6 @@ import java.util.Locale
 object LocaleHelper {
     @Volatile private var active: Locale? = null
 
-    /**
-     * The language the user chose in the app. Strings and RTL checks read this instead of
-     * Locale.getDefault(), because the system can reset the default locale on configuration changes.
-     */
     fun activeLocale(): Locale = active ?: Locale.getDefault()
 
     fun resolve(language: String): Locale {
