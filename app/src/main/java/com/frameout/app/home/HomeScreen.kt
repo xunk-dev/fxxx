@@ -140,9 +140,10 @@ private fun HomeTabBar(pickers: HomePickers) {
     val stripState = rememberExtractStrip()
     val nav = LocalTabNav.current
     val pickVideo by rememberUpdatedState(pickers.video)
-    val sideFab: @Composable () -> Unit = remember(stripState, nav) {
+    val guide = LocalHomeGuide.current
+    val sideFab: @Composable () -> Unit = remember(stripState, nav, guide) {
         @Composable {
-            Box(Modifier.homeGuideTarget(HomeGuideStep.Quick)) {
+            Box(Modifier.homeGuideTargetIn(guide, HomeGuideStep.Quick)) {
                 HomeQuickFab(stripState.value, onStart = pickVideo, onOpen = nav.onOpenProject)
             }
         }

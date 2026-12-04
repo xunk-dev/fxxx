@@ -69,3 +69,8 @@ internal fun Modifier.homeGuideTarget(step: HomeGuideStep): Modifier {
     if (!guide.visible) return this
     return onGloballyPositioned { guide.report(step, it.boundsInWindow()) }
 }
+
+internal fun Modifier.homeGuideTargetIn(guide: HomeGuideState?, step: HomeGuideStep): Modifier {
+    if (guide == null || !guide.visible) return this
+    return onGloballyPositioned { guide.report(step, it.boundsInWindow()) }
+}
