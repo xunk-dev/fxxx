@@ -47,8 +47,6 @@
 -keepclasseswithmembers,includedescriptorclasses class * {
     native <methods>;
 }
--keep class com.google.** { *; }
--keep interface com.google.** { *; }
 -keep class com.google.mlkit.** { *; }
 -keep class com.google.android.gms.common.internal.** { *; }
 -keep class com.google.mlkit.vision.pose.** { *; }
@@ -63,7 +61,6 @@
 -keep class * implements com.google.firebase.components.ComponentRegistrar { *; }
 -keep class com.google.firebase.components.** { *; }
 -keep class com.google.android.libraries.** { *; }
--keep class com.google.android.apps.** { *; }
 -keep class com.google.mediapipe.** { *; }
 -keep class com.google.android.gms.internal.mlkit_** { *; }
 -keep class com.google.android.gms.vision.** { *; }

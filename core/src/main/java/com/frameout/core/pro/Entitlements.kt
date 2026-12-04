@@ -125,19 +125,23 @@ class Entitlements(context: Context, val enforced: Boolean) {
     }
 
     fun trialsLeft(feature: ProFeature): Int =
-        (ProCatalog.TRIALS_PER_FEATURE - prefs.getInt(trialKey(feature), 0)).coerceAtLeast(0)
+        if (wipes > 0) 0 else (ProCatalog.TRIALS_PER_FEATURE - prefs.getInt(trialKey(feature), 0)).coerceAtLeast(0)
 
     fun tryOnce(feature: ProFeature, item: String = ""): Boolean {
         if (_isPro.value) return true
         val tag = feature.key + ":" + item
-        return synchronized(tickets) {
+        var consumed = false
+        val allowed = synchronized(tickets) {
             if (item.isNotEmpty() && tag in triedItems) return@synchronized true
             if (trialsLeft(feature) <= 0) return@synchronized false
             prefs.edit().putInt(trialKey(feature), prefs.getInt(trialKey(feature), 0) + 1).apply()
             if (item.isNotEmpty()) triedItems.add(tag)
             tickets[feature] = mono() + TICKET_MS
+            consumed = true
             true
         }
+        if (consumed) flushVault()
+        return allowed
     }
 
     fun grantTicket(feature: ProFeature, durationMs: Long) {
@@ -230,7 +234,6 @@ class Entitlements(context: Context, val enforced: Boolean) {
 
     @Volatile internal var trialStart = 0L
     @Volatile internal var trialLast = 0L
-
     fun syncVault(force: Boolean = false) = syncVaultImpl(force)
 
     fun noteTrialPick(key: String): Boolean = noteTrialPickImpl(key)

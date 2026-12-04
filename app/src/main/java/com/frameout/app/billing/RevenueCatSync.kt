@@ -2,6 +2,7 @@ package com.frameout.app.billing
 
 import android.content.Context
 import com.frameout.app.BuildConfig
+import com.frameout.app.security.NativeGuard
 import com.frameout.core.pro.ProAccess
 import com.frameout.core.util.DiagLog
 import com.revenuecat.purchases.CustomerInfo
@@ -35,7 +36,7 @@ object RevenueCatSync {
             DiagLog.append("billing", "RevenueCat not configured: missing API key")
             return
         }
-        if (!BuildConfig.DEBUG && key.startsWith(TEST_STORE_PREFIX)) {
+        if (strictBuild() && key.startsWith(TEST_STORE_PREFIX)) {
             DiagLog.append("billing", "RevenueCat not configured: Test Store key in a release build")
             return
         }
@@ -85,8 +86,10 @@ object RevenueCatSync {
         return OfferingLoad.Failed(failure, OffersDiagnosis.describeEmpty(ids, current?.identifier, names, offers.size))
     }
 
+    private fun strictBuild(): Boolean = !BuildConfig.DEBUG || NativeGuard.isStoreBuild()
+
     fun isEntitled(info: CustomerInfo): Boolean {
-        if (!BuildConfig.DEBUG) {
+        if (strictBuild()) {
             val verification = info.entitlements.verification
             if (verification == VerificationResult.FAILED || verification == VerificationResult.NOT_REQUESTED) return false
         }

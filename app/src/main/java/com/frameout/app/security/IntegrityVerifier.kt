@@ -1,9 +1,10 @@
 package com.frameout.app.security
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import com.frameout.app.BuildConfig
 import com.frameout.core.pro.Entitlements
-import com.frameout.core.util.DiagLog
 import com.google.android.gms.tasks.Task
 import com.google.firebase.functions.FirebaseFunctions
 import kotlin.coroutines.cancellation.CancellationException
@@ -54,26 +55,44 @@ object IntegrityVerifier {
 
 object ServerIntegrity {
     private const val RETRY_MS = 5 * 60_000L
+    private const val SILENT_RETRY_MS = 15 * 60_000L
     private const val RECHECK_MS = 6 * 60 * 60_000L
+    private const val MAX_SILENT = 8
 
     fun install(context: Context, entitlements: Entitlements, scope: CoroutineScope) {
         if (!IntegrityVerifier.enabled) return
         val app = context.applicationContext
         scope.launch(Dispatchers.IO) {
             delay(Random.nextLong(30_000L, 90_000L))
+            val seen = app.getSharedPreferences("integrity_state", Context.MODE_PRIVATE)
             var rejections = 0
+            var silent = 0
             while (isActive) {
                 when (IntegrityVerifier.check(app)) {
-                    ServerVerdict.Genuine -> rejections = 0
+                    ServerVerdict.Genuine -> {
+                        rejections = 0
+                        silent = 0
+                        seen.edit().putBoolean("server_seen", true).apply()
+                    }
                     ServerVerdict.Rejected -> {
+                        silent = 0
                         rejections++
-                        DiagLog.append("integrity", "server=rejected n=$rejections")
+                        IntegrityLog.detail("server=rejected n=$rejections")
                         if (rejections >= 2) entitlements.applyIntegrity(tampered = false, hooked = true)
                     }
-                    ServerVerdict.Unavailable -> Unit
+                    ServerVerdict.Unavailable -> silent = if (seen.getBoolean("server_seen", false) && online(app)) silent + 1 else 0
                 }
-                delay(if (rejections == 1) RETRY_MS else RECHECK_MS)
+                if (silent >= MAX_SILENT) {
+                    IntegrityLog.detail("server=silent n=$silent")
+                    entitlements.applyIntegrity(tampered = false, hooked = true)
+                }
+                delay(if (rejections == 1) RETRY_MS else if (silent > 0) SILENT_RETRY_MS else RECHECK_MS)
             }
         }
     }
+
+    private fun online(context: Context): Boolean = runCatching {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+    }.getOrDefault(false)
 }

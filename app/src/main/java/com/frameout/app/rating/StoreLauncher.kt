@@ -1,6 +1,5 @@
 package com.frameout.app.rating
 
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -23,8 +22,8 @@ object StoreLauncher {
         val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             context.startActivity(market)
-        } catch (e: ActivityNotFoundException) {
-            try { context.startActivity(web) } catch (_: ActivityNotFoundException) { }
+        } catch (e: Exception) {
+            try { context.startActivity(web) } catch (_: Exception) { }
         }
     }
 
@@ -44,7 +43,7 @@ object StoreLauncher {
         }
         try {
             context.startActivity(mail)
-        } catch (_: ActivityNotFoundException) {
+        } catch (_: Exception) {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
             clipboard?.setPrimaryClip(ClipData.newPlainText("email", RatingConfig.FEEDBACK_EMAIL))
             Toast.makeText(context, ModeStrings.aboutEmailCopied(), Toast.LENGTH_SHORT).show()

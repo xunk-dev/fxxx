@@ -1,6 +1,5 @@
 package com.frameout.app.about
 
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -15,7 +14,7 @@ internal object AboutLinks {
     fun openYoutube(context: Context) {
         if (!AboutConfig.hasYoutube) return
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AboutConfig.YOUTUBE_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try { context.startActivity(intent) } catch (_: ActivityNotFoundException) { }
+        try { context.startActivity(intent) } catch (_: Exception) { }
     }
 
     fun writeEmail(context: Context) {
@@ -34,7 +33,7 @@ internal object AboutLinks {
         }
         try {
             context.startActivity(mail)
-        } catch (_: ActivityNotFoundException) {
+        } catch (_: Exception) {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
             clipboard?.setPrimaryClip(ClipData.newPlainText("email", AboutConfig.CONTACT_EMAIL))
             Toast.makeText(context, ModeStrings.aboutEmailCopied(), Toast.LENGTH_SHORT).show()

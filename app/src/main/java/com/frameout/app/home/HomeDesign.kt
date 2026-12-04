@@ -61,7 +61,7 @@ import kotlin.math.roundToInt
 
 private fun Modifier.proSurface(pro: ProLook, flow: State<Float>): Modifier = drawBehind {
     val rtl = layoutDirection == LayoutDirection.Rtl
-    drawRect(flowBrush(pro.stops.reversed(), flow.value))
+    drawRect(flowBrush(pro.stops.asReversed(), flow.value))
     if (pro.jewel) {
         val bloomCenter = Offset(size.width * (if (rtl) 0.20f else 0.80f), size.height * 0.5f)
         val bloomRadius = size.width * 0.55f

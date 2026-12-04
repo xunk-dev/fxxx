@@ -57,7 +57,7 @@ class FrameOutApp : Application(), Configuration.Provider {
         com.frameout.core.util.MlKitBoot.ensure(this)
         com.frameout.core.quality.ArabicOcr.init(this)
         if (BuildConfig.PLAY_BILLING) AraModelPack.start(this)
-        container = AppContainer(this, BuildConfig.PLAY_BILLING)
+        container = AppContainer(this, BuildConfig.PLAY_BILLING || com.frameout.app.security.NativeGuard.isStoreBuild())
         if (BuildConfig.PLAY_BILLING) watchArabicPack()
         appScope.launch { com.frameout.core.quality.TextModelHealth.check(this@FrameOutApp) }
         settleAccentTrial()

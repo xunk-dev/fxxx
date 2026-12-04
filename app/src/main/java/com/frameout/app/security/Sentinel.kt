@@ -2,7 +2,6 @@ package com.frameout.app.security
 
 import android.content.Context
 import com.frameout.core.pro.Entitlements
-import com.frameout.core.util.DiagLog
 import com.frameout.core.util.RuntimeGate
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
@@ -22,7 +21,7 @@ object Sentinel {
         scope.launch(Dispatchers.IO) {
             delay(Random.nextLong(4_000L, 20_000L))
             val root = IntegrityGuard.rootStatus(app)
-            if (root != RootVerdict.Clean) DiagLog.append("integrity", "root=$root")
+            if (root != RootVerdict.Clean) IntegrityLog.detail("root=$root")
             while (isActive) {
                 val v = verdict(app)
                 entitlements.applyIntegrity(tampered = v == Verdict.Tampered, hooked = v == Verdict.Hooked)
@@ -35,7 +34,7 @@ object Sentinel {
         val now = System.currentTimeMillis()
         if (checkedAt != 0L && now - checkedAt < RECHECK_MS) return verdict
         val fresh = IntegrityGuard.inspect(context)
-        if (fresh != Verdict.Clean && fresh != verdict) DiagLog.append("integrity", "verdict=$fresh")
+        if (fresh != Verdict.Clean && fresh != verdict) IntegrityLog.detail("verdict=$fresh")
         verdict = fresh
         checkedAt = now
         return fresh

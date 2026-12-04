@@ -41,7 +41,7 @@ fun PromoSlot(modifier: Modifier = Modifier) {
         val link = p.link ?: return
         try {
             ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: android.content.ActivityNotFoundException) {
+        } catch (_: Exception) {
         }
     }
     Card(modifier.fillMaxWidth().clickable { open() }, shape = RoundedCornerShape(20.dp)) {

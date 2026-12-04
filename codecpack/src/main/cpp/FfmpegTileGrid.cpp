@@ -46,8 +46,8 @@ bool openGrid(const std::string& path, Grid& g) {
         const AVStreamGroupTileGrid* spec = group->params.tile_grid;
         const bool cropped = spec->width > 0 && spec->height > 0 &&
             spec->horizontal_offset >= 0 && spec->vertical_offset >= 0 &&
-            spec->horizontal_offset + spec->width <= spec->coded_width &&
-            spec->vertical_offset + spec->height <= spec->coded_height;
+            static_cast<long long>(spec->horizontal_offset) + spec->width <= spec->coded_width &&
+            static_cast<long long>(spec->vertical_offset) + spec->height <= spec->coded_height;
         g.width = cropped ? spec->width : spec->coded_width;
         g.height = cropped ? spec->height : spec->coded_height;
         if (g.width <= 0 || g.height <= 0 || spec->coded_width <= 0 || spec->coded_height <= 0) continue;
@@ -89,10 +89,11 @@ bool decodeTile(const AVStream* stream, const AVPacket* packet, TileScaler& s, s
     AVCodecContext* context = avcodec_alloc_context3(codec);
     AVFrame* frame = av_frame_alloc();
     bool ok = false;
+    if (context) context->max_pixels = kMaxCanvasPixels;
     if (context && frame && avcodec_parameters_to_context(context, stream->codecpar) >= 0 && avcodec_open2(context, codec, nullptr) >= 0) {
         if (avcodec_send_packet(context, packet) >= 0) {
             avcodec_send_packet(context, nullptr);
-            if (avcodec_receive_frame(context, frame) >= 0) {
+            if (avcodec_receive_frame(context, frame) >= 0 && static_cast<long long>(frame->width) * frame->height <= kMaxCanvasPixels) {
                 width = frame->width;
                 height = frame->height;
                 applyCodecColorDefaults(frame, context->codec_id);

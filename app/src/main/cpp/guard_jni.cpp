@@ -5,6 +5,10 @@
 #define FRAMEOUT_CERT_MASKED_HEX_STR ""
 #endif
 
+#ifndef FRAMEOUT_STORE_BUILD
+#define FRAMEOUT_STORE_BUILD 0
+#endif
+
 namespace {
 
 constexpr std::uint8_t kFingerprintMask[32] = {
@@ -47,6 +51,10 @@ jbyteArray nativeFingerprint(JNIEnv* env, jclass, jstring apkPath) {
     return out;
 }
 
+jint nativeStoreBuild(JNIEnv*, jclass) {
+    return FRAMEOUT_STORE_BUILD ? 0x5A17 : 0x1C42;
+}
+
 jint nativeTracerCheck(JNIEnv*, jclass) {
     return static_cast<jint>(guard::checkTracerPid());
 }
@@ -72,7 +80,8 @@ extern "C" JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void*) {
         {const_cast<char*>("tracerCheck"), const_cast<char*>("()I"), reinterpret_cast<void*>(nativeTracerCheck)},
         {const_cast<char*>("rootCheck"), const_cast<char*>("()I"), reinterpret_cast<void*>(nativeRootCheck)},
         {const_cast<char*>("fridaPortCheck"), const_cast<char*>("()I"), reinterpret_cast<void*>(nativeFridaPortCheck)},
+        {const_cast<char*>("storeBuild"), const_cast<char*>("()I"), reinterpret_cast<void*>(nativeStoreBuild)},
     };
-    if (env->RegisterNatives(cls, methods, 5) != JNI_OK) return JNI_ERR;
+    if (env->RegisterNatives(cls, methods, 6) != JNI_OK) return JNI_ERR;
     return JNI_VERSION_1_6;
 }

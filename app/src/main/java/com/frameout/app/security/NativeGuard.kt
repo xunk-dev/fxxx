@@ -18,6 +18,8 @@ internal object NativeGuard {
     const val FRIDA_PORT_OPEN = 1
     const val FRIDA_PORT_UNKNOWN = 2
 
+    private const val STORE_CODE = 0x5A17
+
     private val loaded: Boolean = runCatching { System.loadLibrary("frameout_guard") }.isSuccess
 
     @JvmStatic
@@ -34,6 +36,11 @@ internal object NativeGuard {
 
     @JvmStatic
     private external fun fridaPortCheck(): Int
+
+    @JvmStatic
+    private external fun storeBuild(): Int
+
+    fun isStoreBuild(): Boolean = loaded && runCatching { storeBuild() == STORE_CODE }.getOrDefault(false)
 
     fun verdict(apkPath: String): Int =
         if (!loaded) UNAVAILABLE else runCatching { check(apkPath) }.getOrDefault(UNAVAILABLE)

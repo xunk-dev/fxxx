@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.frameout.core.util.DiagLog
 import com.frameout.core.util.FrameStrings
 import com.frameout.designsystem.components.FrameConfirmDialog
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +17,7 @@ fun IntegrityGate(activity: ComponentActivity) {
     var verdict by remember { mutableStateOf(Verdict.Clean) }
     LaunchedEffect(Unit) {
         verdict = withContext(Dispatchers.IO) { Sentinel.verdict(activity) }
-        if (verdict != Verdict.Clean) DiagLog.append("integrity", "verdict=$verdict")
+        if (verdict != Verdict.Clean) IntegrityLog.detail("verdict=$verdict")
     }
     if (verdict != Verdict.Tampered) return
     FrameConfirmDialog(

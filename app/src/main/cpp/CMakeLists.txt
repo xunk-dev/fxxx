@@ -4,6 +4,11 @@ project(frameout_guard)
 set(FRAMEOUT_CERT_SHA256 "" CACHE STRING "Expected release signing certificate SHA-256 (hex)")
 set(FRAMEOUT_FINGERPRINT_MASK_HEX "a32ec5c422cb5e13e20939e9fdedb61a0773aeb5511f6cf37eb5b58e2664e86f")
 
+set(FRAMEOUT_STORE_BUILD 0 CACHE STRING "1 when this is the paywalled store build")
+if(NOT FRAMEOUT_STORE_BUILD MATCHES "^[01]$")
+    message(FATAL_ERROR "FRAMEOUT_STORE_BUILD must be 0 or 1")
+endif()
+
 string(LENGTH "${FRAMEOUT_CERT_SHA256}" FRAMEOUT_CERT_LEN)
 if(NOT FRAMEOUT_CERT_LEN EQUAL 0)
     if(NOT FRAMEOUT_CERT_LEN EQUAL 64 OR NOT FRAMEOUT_CERT_SHA256 MATCHES "^[0-9a-fA-F]+$")
@@ -35,7 +40,7 @@ if(FRAMEOUT_CERT_SHA256)
 endif()
 
 add_library(frameout_guard SHARED guard_jni.cpp guard_core.cpp)
-target_compile_definitions(frameout_guard PRIVATE FRAMEOUT_CERT_MASKED_HEX_STR="${FRAMEOUT_CERT_MASKED_HEX}")
+target_compile_definitions(frameout_guard PRIVATE FRAMEOUT_CERT_MASKED_HEX_STR="${FRAMEOUT_CERT_MASKED_HEX}" FRAMEOUT_STORE_BUILD=${FRAMEOUT_STORE_BUILD})
 target_compile_options(frameout_guard PRIVATE
     -fvisibility=hidden -ffunction-sections -fdata-sections
     -fstack-protector-strong -Wformat -Werror=format-security

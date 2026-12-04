@@ -104,7 +104,7 @@ android {
         externalNativeBuild {
             cmake {
                 cppFlags += "-std=c++17"
-                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON", "-DFRAMEOUT_STORE_BUILD=${if (storeBuild) 1 else 0}")
             }
         }
         if (deviceTest) ndk { abiFilters += listOf("arm64-v8a", "x86_64") }

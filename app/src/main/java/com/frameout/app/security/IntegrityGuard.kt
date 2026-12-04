@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Debug
 import com.frameout.app.BuildConfig
-import com.frameout.core.util.DiagLog
 import java.io.File
 import java.security.MessageDigest
 
@@ -37,20 +36,18 @@ object IntegrityGuard {
     )
 
     fun inspect(context: Context): Verdict {
-        if (BuildConfig.DEBUG) return Verdict.Clean
-        val native = nativeVerdict(context)
+        val native = NativeGuard.verdict(context.applicationInfo.sourceDir)
+        val nativeArmed = native == NativeGuard.OK || native == NativeGuard.MISMATCH || native == NativeGuard.ERROR
+        if (BuildConfig.DEBUG && !nativeArmed) return Verdict.Clean
         val debuggable = debuggableFlag(context)
-        val signer = signerMismatch(context)
+        val signer = (BuildConfig.CERT_SHA256.isEmpty() && nativeArmed) || signerMismatch(context)
         if (debuggable || signer || native == NativeGuard.MISMATCH) {
-            DiagLog.append("integrity", "tamper debuggable=$debuggable signer=$signer native=$native ${signerReport(context)}")
+            IntegrityLog.detail("tamper debuggable=$debuggable signer=$signer native=$native ${signerReport(context)}")
             return Verdict.Tampered
         }
         if (activeInstrumentation() || xposedPresent() || native == NativeGuard.UNAVAILABLE) return Verdict.Hooked
         return Verdict.Clean
     }
-
-    private fun nativeVerdict(context: Context): Int =
-        if (BuildConfig.CERT_SHA256.isEmpty()) NativeGuard.UNCHECKED else NativeGuard.verdict(context.applicationInfo.sourceDir)
 
     private fun signerReport(context: Context): String {
         val fromFile = ApkSigningBlock.signerDigests(File(context.applicationInfo.sourceDir))

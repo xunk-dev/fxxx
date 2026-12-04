@@ -14,7 +14,7 @@ function b64url(buf) {
 
 const PACKAGE_NAME = process.env.PACKAGE_NAME || "com.frameout.app";
 const REQUIRE_STRONG = process.env.REQUIRE_STRONG === "true";
-const REQUIRE_LICENSED = process.env.REQUIRE_LICENSED === "true";
+const REQUIRE_LICENSED = process.env.REQUIRE_LICENSED !== "false";
 const CERT_DIGESTS = (process.env.CERT_SHA256 || "")
     .split(",")
     .map((s) => s.toLowerCase().replace(/[^0-9a-f]/g, ""))
@@ -142,5 +142,12 @@ exports.verifyIntegrityToken = callable.https.onCall(async (data, context) => {
     const failed = Object.keys(checks).filter((k) => !checks[k]);
     if (failed.length) log.warn("integrity rejected", { failed });
 
-    return { isGenuine: failed.length === 0 };
+    const labels = device.deviceRecognitionVerdict || [];
+    const tier = failed.some((k) => k !== "device") ? 0 : labels.includes("MEETS_STRONG_INTEGRITY") ? 3 : labels.includes("MEETS_DEVICE_INTEGRITY") ? 2 : labels.includes("MEETS_BASIC_INTEGRITY") ? 1 : 0;
+    const risk = ((p.environmentDetails || {}).appAccessRiskVerdict || {}).appsDetected || [];
+    const protect = (p.environmentDetails || {}).playProtectVerdict || "UNEVALUATED";
+    const activity = (device.recentDeviceActivity || {}).deviceActivityLevel || "UNEVALUATED";
+    log.info("integrity telemetry", { tier, failed, labels, risk, protect, activity });
+
+    return { isGenuine: failed.length === 0, tier };
 });

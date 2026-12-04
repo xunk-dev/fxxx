@@ -118,7 +118,7 @@ private fun TimelineTrack(steps: Int) {
     val progress = remember { Animatable(if (reduce) 1f else 0f) }
     LaunchedEffect(Unit) { if (!reduce) progress.animateTo(1f, tween(1400, 900, FastOutSlowInEasing)) }
     val colors = FrameTheme.colors
-    val colorsInOrder = listOf(colors.accentC, colors.accentA, colors.accentB).let { if (rtl) it.reversed() else it }
+    val colorsInOrder = listOf(colors.accentC, colors.accentA, colors.accentB).let { if (rtl) it.asReversed() else it }
     Box(Modifier.fillMaxWidth().padding(top = 9.dp), Alignment.TopCenter) {
         Box(Modifier.fillMaxWidth((steps - 1f) / steps).height(2.dp).background(frameHairline(), FrameShapes.pill)) {
             Box(

@@ -57,6 +57,7 @@ constexpr int kNoVideo = -2;
 constexpr int kOpenFailed = -1;
 constexpr int kTooLarge = -5;
 constexpr std::size_t kReorderTail = 48;
+constexpr std::size_t kMaxPackets = 6000000;
 
 struct PacketEntry {
     std::int64_t ptsUs;
@@ -95,7 +96,7 @@ int openDemuxer(const std::string& path, Demuxer& d) {
 
 std::int64_t packetPtsUs(const AVPacket* packet, const AVStream* stream, std::int64_t previousUs) {
     const std::int64_t raw = packet->pts != AV_NOPTS_VALUE ? packet->pts : packet->dts;
-    if (raw == AV_NOPTS_VALUE) return previousUs >= 0 ? previousUs + 1 : 0;
+    if (raw == AV_NOPTS_VALUE) return previousUs >= 0 && previousUs < INT64_MAX ? previousUs + 1 : 0;
     return av_rescale_q(raw, stream->time_base, AVRational{1, 1000000});
 }
 
@@ -118,6 +119,10 @@ int readPackets(Demuxer& d, std::vector<PacketEntry>& entries, const CancelFlag&
             const std::int64_t pts = packetPtsUs(d.packet, stream, previousUs);
             entries.push_back(PacketEntry{pts, intraOnly || (d.packet->flags & AV_PKT_FLAG_KEY) != 0});
             previousUs = pts;
+            if (maxPackets == 0 && entries.size() > kMaxPackets) {
+                av_packet_unref(d.packet);
+                return kTooLarge;
+            }
         }
         av_packet_unref(d.packet);
         if (maxPackets > 0 && entries.size() >= maxPackets) {
