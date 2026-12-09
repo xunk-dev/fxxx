@@ -14,7 +14,7 @@ import com.frameout.designsystem.icons.FrameIconsExtra
 internal fun TrimGuideSettings(prefs: AppPrefs) {
     var replayed by remember { mutableStateOf(!prefs.trimGuideSeen()) }
     NavRow(
-        FrameIconsExtra.Restore,
+        FrameIconsExtra.TrimRange,
         TrimStrings.guideReplayTitle(),
         TrimStrings.guideReplayHint(),
         value = if (replayed) FrameStrings.done() else null,

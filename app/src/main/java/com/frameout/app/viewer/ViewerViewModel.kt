@@ -75,7 +75,7 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
     )
     private class Handoff(val frameId: Long, val edit: FrameEdit, val bitmap: Bitmap)
     private var handoff: Handoff? = null
-    internal val inFlight = HashMap<Long, Job>()
+    internal val inFlight = java.util.concurrent.ConcurrentHashMap<Long, Job>()
     internal val decodeGate = Semaphore(2)
     internal var windowJob: Job? = null
     internal var navJob: Job? = null
@@ -184,7 +184,11 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
         val sharpPlaceholder = if (ready == null) {
             EditedThumb.peekSharp(frame.fullPath, edit, screenPx) ?: neighborThumb(before, frame)
         } else null
-        val placeholder = sharpPlaceholder ?: if (ready == null && edit.isIdentity) placeholderFor(frame) else null
+        val placeholder = sharpPlaceholder ?: when {
+            ready != null -> null
+            edit.isIdentity -> placeholderFor(frame)
+            else -> withContext(Dispatchers.IO) { com.frameout.core.util.EditedThumb.load(frame.thumbnailPath ?: frame.fullPath, edit) }
+        }
         val kept = if (ready == null && before.current?.id == frame.id) old?.takeUnless { it.isRecycled } else null
         if (kept != null) _state.update { it.showing(frame, edit, kept, null, false) }
         else _state.update { it.showing(frame, edit, ready, placeholder, sharpPlaceholder != null) }
@@ -233,12 +237,18 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
+    /** Snapshot first: a cancelled prefetch's finally block removes itself from [inFlight] while we iterate. */
+    internal fun cancelInFlight() {
+        val jobs = inFlight.values.toList()
+        inFlight.clear()
+        jobs.forEach { it.cancel() }
+    }
+
     fun release() {
         player.stop()
         windowJob?.cancel()
         navJob?.cancel()
-        inFlight.values.forEach { it.cancel() }
-        inFlight.clear()
+        cancelInFlight()
         cache.clear()
     }
 
@@ -247,8 +257,7 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
         savedDelete.commit()
         navJob?.cancel()
         windowJob?.cancel()
-        inFlight.values.forEach { it.cancel() }
-        inFlight.clear()
+        cancelInFlight()
         cache.clear()
         handoff?.bitmap?.takeUnless { it.isRecycled }?.recycle()
         handoff = null

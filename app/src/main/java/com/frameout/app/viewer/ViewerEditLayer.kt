@@ -52,6 +52,9 @@ private fun BoxScope.ZoomLayers(state: ViewerState, vm: ViewerViewModel, bitmap:
         val input = TextOverlayInput(geo, bitmap, state.displayDraft(), vm::transformNow, { vm.setTransform(it) }, vm.tools)
         TextOverlay(input, t)
     }
+    if (state.tool != EditTool.Text && !state.bitmapTextsBaked && state.draft.marks.any { it is com.frameout.core.edit.TextMark }) {
+        TextStaticLayer(TextOverlayInput(geo, bitmap, state.displayDraft(), vm::transformNow, { vm.setTransform(it) }, vm.tools), t)
+    }
     if (state.shapesLive()) {
         ShapeOverlay(ShapeOverlayInput(geo, bitmap, state.displayDraft(), vm::transformNow, vm.tools) { vm.setTransform(it) }, t)
     }

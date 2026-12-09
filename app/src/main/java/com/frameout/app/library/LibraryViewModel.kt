@@ -119,8 +119,8 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     internal val frameExport by lazy { com.frameout.app.frames.FramesExportAction(getApplication<Application>()) }
 
     internal var rawProjects: List<com.frameout.core.db.ProjectEntity> = emptyList()
-    internal val pendingProjectDeletes = LinkedHashSet<Long>()
-    internal val committingProjects = HashSet<Long>()
+    internal val pendingProjectDeletes: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    internal val committingProjects: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     internal var projectUndoJob: Job? = null
 
     internal val trash by lazy { SavedTrash(container.savedImages, GalleryBackup(getApplication())) }

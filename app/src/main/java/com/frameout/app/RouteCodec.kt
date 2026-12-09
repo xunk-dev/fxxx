@@ -17,6 +17,7 @@ object RouteCodec {
         AppRoute.Library -> "library"
         AppRoute.Settings -> "settings"
         AppRoute.About -> "about"
+        AppRoute.Advanced -> "advanced"
         AppRoute.Picker -> "picker"
         is AppRoute.Trim -> join("trim", escape(route.uri.toString()))
         is AppRoute.Extracting -> join("extracting", route.projectId)
@@ -41,6 +42,7 @@ object RouteCodec {
         "library" -> AppRoute.Library
         "settings" -> AppRoute.Settings
         "about" -> AppRoute.About
+        "advanced" -> AppRoute.Advanced
         "picker" -> AppRoute.Picker
         "trim" -> AppRoute.Trim(Uri.parse(unescape(p[1])))
         "extracting" -> AppRoute.Extracting(p[1].toLong())

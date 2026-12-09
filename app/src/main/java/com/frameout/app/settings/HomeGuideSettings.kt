@@ -14,7 +14,7 @@ import com.frameout.designsystem.icons.FrameIconsExtra
 internal fun HomeGuideSettings(prefs: AppPrefs) {
     var replayed by remember { mutableStateOf(!prefs.homeGuideSeen()) }
     NavRow(
-        FrameIconsExtra.Restore,
+        com.frameout.designsystem.icons.FrameIcons.Home,
         HomeStrings.guideReplayTitle(),
         HomeStrings.guideReplayHint(),
         value = if (replayed) FrameStrings.done() else null,

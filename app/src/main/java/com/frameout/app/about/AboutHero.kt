@@ -29,13 +29,11 @@ import com.frameout.core.util.ModeStrings
 import com.frameout.designsystem.a11y.LocalSystemA11y
 import com.frameout.designsystem.components.FrameText
 import com.frameout.designsystem.components.FrameWordmark
-import com.frameout.designsystem.glass.GlassSurface
-import com.frameout.designsystem.theme.FrameShapes
 import com.frameout.designsystem.theme.FrameTheme
 import kotlinx.coroutines.delay
 
-private val GlowHeight = 150.dp
-private val GlyphHeight = 120.dp
+private val GlowHeight = 100.dp
+private val GlyphHeight = 80.dp
 
 @Composable
 internal fun AboutHero() {
@@ -90,43 +88,37 @@ private fun HeroTexts(enter: Float) {
         },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        FrameWordmark(height = 40.dp, description = FrameStrings.appName())
+        FrameWordmark(height = 30.dp, description = FrameStrings.appName())
         FrameText(
             ModeStrings.aboutTagline(),
             style = FrameTheme.typography.body,
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp, start = 24.dp, end = 24.dp)
+            modifier = Modifier.padding(top = 6.dp, start = 24.dp, end = 24.dp)
         )
-        GlassSurface(shape = FrameShapes.pill, modifier = Modifier.padding(top = 14.dp)) {
-            FrameText(
-                ModeStrings.aboutVersion(BuildConfig.VERSION_NAME),
-                style = FrameTheme.typography.monoSmall,
-                color = colors.primary,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-            )
-        }
+        FrameText(
+            ModeStrings.aboutVersion(BuildConfig.VERSION_NAME),
+            style = FrameTheme.typography.monoSmall,
+            color = colors.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }
 
+/** Soft red glow behind the whole screen (fixed, not scrolling) so translucent cards always have something to sit on. */
 @Composable
 internal fun Modifier.aboutAurora(): Modifier {
     val colors = FrameTheme.colors
     val k = if (colors.isDark) 1f else 0.55f
     return this.drawBehind {
-        drawRect(
-            Brush.radialGradient(
-                listOf(colors.accentA.copy(alpha = 0.50f * k), Color.Transparent),
-                center = Offset(size.width * 0.85f, size.height * 0.10f),
-                radius = size.width * 0.85f
-            )
+        val w = size.width
+        val h = size.height
+        fun blob(color: Color, alpha: Float, cx: Float, cy: Float, r: Float) = drawRect(
+            Brush.radialGradient(listOf(color.copy(alpha = alpha * k), Color.Transparent), Offset(w * cx, h * cy), r)
         )
-        drawRect(
-            Brush.radialGradient(
-                listOf(colors.accentB.copy(alpha = 0.38f * k), Color.Transparent),
-                center = Offset(size.width * 0.10f, size.height * 0.45f),
-                radius = size.width * 0.80f
-            )
-        )
+        blob(colors.accentA, 0.50f, 0.88f, 0.05f, w * 0.95f)
+        blob(colors.accentB, 0.34f, 0.06f, 0.28f, w * 0.80f)
+        blob(colors.accentA, 0.22f, 0.80f, 0.66f, w * 0.85f)
+        blob(colors.accentC, 0.22f, 0.10f, 0.94f, w * 0.80f)
     }
 }

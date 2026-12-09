@@ -19,7 +19,6 @@ import com.frameout.codecpack.CodecPackLicenses
 import com.frameout.core.util.ModeStrings
 import com.frameout.designsystem.a11y.frameClickable
 import com.frameout.designsystem.components.FrameText
-import com.frameout.designsystem.glass.GlassSurface
 import com.frameout.designsystem.theme.FrameShapes
 import com.frameout.designsystem.theme.FrameTheme
 import kotlinx.coroutines.Dispatchers
@@ -58,8 +57,8 @@ private fun LicenseCard(license: CodecPackLicense) {
     var expanded by remember { mutableStateOf(false) }
     val text = license.text
     val label = if (expanded) ModeStrings.aboutLicenseHide() else ModeStrings.aboutLicenseShow()
-    GlassSurface(shape = FrameShapes.xl, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
-        Column(Modifier.padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 12.dp).aboutGlass(FrameShapes.xl).padding(16.dp)) {
+        run {
             FrameText("${license.name} · ${license.spdx}", style = FrameTheme.typography.titleSmall.copy(textDirection = TextDirection.Ltr))
             license.version?.let {
                 FrameText(ModeStrings.aboutVersion(it), style = FrameTheme.typography.monoSmall, color = FrameTheme.colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))

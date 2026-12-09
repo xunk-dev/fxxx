@@ -16,6 +16,12 @@
     <string name="select_all">تحديد الكل</string>
     <string name="delete">حذف</string>
     <string name="more">المزيد</string>
+    <string name="settings_group_frames">الإطارات المحفوظة</string>
+    <string name="settings_group_controls">التحكم والإرشاد</string>
+    <string name="settings_group_notifications">التنبيهات</string>
+    <string name="settings_group_privacy">الخصوصية والتشخيص</string>
+    <string name="settings_advanced">خيارات إضافية</string>
+    <string name="settings_advanced_hint">التحكم والإرشاد والخصوصية والتشخيص</string>
     <string name="restore">استعادة</string>
     <string name="favorite">مفضلة</string>
     <string name="rotate">تدوير</string>
@@ -239,6 +245,11 @@
     <string name="about_offline_body">تتم معالجة فيديوهاتك وإطاراتك على جهازك ولا يتم رفعها أبداً. الإعلانات تساعد في إبقاء Frame out مجانياً. البحث بالصورة اختياري ولا يرسل الإطار المختار إلى موقع البحث إلا عندما تختاره.</string>
     <string name="about_pro_title">Frame out Pro</string>
     <string name="about_pro_body">تتم عمليات الشراء عبر Google Play. يحتفظ التطبيق فقط بعلامة على جهازك تحدد إن كان Pro مفعّلاً؛ لا يوجد حساب ولا يطّلع على بيانات الدفع.</string>
+    <string name="about_group_about">عن التطبيق</string>
+    <string name="about_group_support">الدعم</string>
+    <string name="about_group_legal">قانوني</string>
+    <string name="about_offline_sub">كل المعالجة على جهازك</string>
+    <string name="about_pro_sub">الشراء عبر Google Play</string>
     <string name="about_licenses_title">المصادر المفتوحة</string>
     <string name="about_licenses_body">مكتبات AndroidX وKotlin مرخّصة بموجب Apache 2.0. خطوط IBM Plex مرخّصة بموجب SIL Open Font License 1.1.</string>
     <string name="about_codec_title">حزمة الترميز (FFmpeg وdav1d)</string>

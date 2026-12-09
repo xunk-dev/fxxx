@@ -65,7 +65,7 @@ internal class ViewerToolEditor(
                 it.copy(
                     tool = tool, draft = draft, sourceW = source.width, sourceH = source.height,
                     scale = 1f, offsetX = 0f, offsetY = 0f, controlsVisible = true,
-                    bitmapTinted = true, bitmapShapesBaked = true
+                    bitmapTinted = true, bitmapShapesBaked = true, bitmapTextsBaked = true
                 )
             }
             if (seeds.isNotEmpty()) seedCovers(seeds)
@@ -241,7 +241,7 @@ internal class ViewerToolEditor(
 
     private fun finishClose(token: Long) {
         if (token != closeToken) return
-        state.update { it.copy(tool = EditTool.None, draft = EditDraft(), panelPx = 0, sourceW = 0, sourceH = 0, toolBusy = false, discardPrompt = false, bitmapTinted = true, bitmapShapesBaked = true) }
+        state.update { it.copy(tool = EditTool.None, draft = EditDraft(), panelPx = 0, sourceW = 0, sourceH = 0, toolBusy = false, discardPrompt = false, bitmapTinted = true, bitmapShapesBaked = true, bitmapTextsBaked = true) }
     }
 
     fun release() {
@@ -267,6 +267,7 @@ internal class ViewerToolEditor(
         val edit = state.value.canvasEdit()
         val tinted = !state.value.tool.isColorTool
         val shapesBaked = !state.value.shapesLive()
+        val textsBaked = state.value.tool != EditTool.Text
         scope.launch {
             val shown = try {
                 renderLock.withLock {
@@ -288,7 +289,7 @@ internal class ViewerToolEditor(
             }
             shownSeq = seq
             val old = state.value.bitmap
-            state.update { it.copy(bitmap = shown, bitmapTinted = tinted, bitmapShapesBaked = shapesBaked) }
+            state.update { it.copy(bitmap = shown, bitmapTinted = tinted, bitmapShapesBaked = shapesBaked, bitmapTextsBaked = textsBaked) }
             retired?.takeUnless { it.isRecycled }?.recycle()
             retired = old?.takeUnless { it === base }
         }

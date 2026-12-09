@@ -16,6 +16,12 @@
     <string name="select_all">Select all</string>
     <string name="delete">Delete</string>
     <string name="more">More</string>
+    <string name="settings_group_frames" tools:ignore="MissingTranslation">Saved frames</string>
+    <string name="settings_group_controls" tools:ignore="MissingTranslation">Controls and guides</string>
+    <string name="settings_group_notifications" tools:ignore="MissingTranslation">Notifications</string>
+    <string name="settings_group_privacy" tools:ignore="MissingTranslation">Privacy and diagnostics</string>
+    <string name="settings_advanced" tools:ignore="MissingTranslation">Advanced</string>
+    <string name="settings_advanced_hint" tools:ignore="MissingTranslation">Controls, guides, privacy and diagnostics</string>
     <string name="restore">Restore</string>
     <string name="favorite">Favorite</string>
     <string name="rotate">Rotate</string>
@@ -239,6 +245,11 @@
     <string name="about_offline_body">Your videos and frames are processed on your device and never uploaded. Ads help keep Frame out free. Optional image search sends the chosen frame to the search site only when you choose it.</string>
     <string name="about_pro_title">Frame out Pro</string>
     <string name="about_pro_body">Purchases go through Google Play. The app keeps only a flag on this device saying whether Pro is active; it has no account and never sees your payment details.</string>
+    <string name="about_group_about" tools:ignore="MissingTranslation">About</string>
+    <string name="about_group_support" tools:ignore="MissingTranslation">Support</string>
+    <string name="about_group_legal" tools:ignore="MissingTranslation">Legal</string>
+    <string name="about_offline_sub" tools:ignore="MissingTranslation">Everything is processed on your device</string>
+    <string name="about_pro_sub" tools:ignore="MissingTranslation">Purchases through Google Play</string>
     <string name="about_licenses_title">Open source</string>
     <string name="about_licenses_body">AndroidX and Kotlin are licensed under Apache 2.0. IBM Plex fonts are licensed under the SIL Open Font License 1.1.</string>
     <string name="about_codec_title">Codec pack (FFmpeg and dav1d)</string>

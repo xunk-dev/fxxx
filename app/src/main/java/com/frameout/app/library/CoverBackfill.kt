@@ -15,7 +15,7 @@ import java.io.File
 private const val COVER_WIDTH = 3
 
 internal class CoverBackfill(private val app: FrameOutApp, private val scope: CoroutineScope) {
-    private val tried = HashSet<Long>()
+    private val tried: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     private val gate = Semaphore(Fanout.videoWidth().coerceAtMost(COVER_WIDTH))
 
     fun run(projects: List<ProjectEntity>) {

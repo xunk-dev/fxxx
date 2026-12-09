@@ -10,10 +10,11 @@ class SavedTrash(
 ) {
     private class Entry(val entity: SavedImageEntity, val snapshot: GalleryBackup.Snapshot)
 
+    private val lock = Any()
     private val pending = HashMap<Long, GalleryBackup.Snapshot>()
     private val removed = ArrayList<Entry>()
 
-    val undoable: Int get() = removed.size
+    val undoable: Int get() = synchronized(lock) { removed.size }
 
     suspend fun begin(entities: List<SavedImageEntity>) {
         commit()
@@ -26,26 +27,28 @@ class SavedTrash(
                 continue
             }
             budget -= size
-            pending[entity.id] = snapshot
+            val stale = synchronized(lock) { pending.put(entity.id, snapshot) }
+            if (stale != null) backup.discard(stale)
         }
     }
 
     fun markGone(entities: List<SavedImageEntity>) {
-        entities.forEach { entity ->
-            val snapshot = pending.remove(entity.id) ?: return@forEach
-            removed += Entry(entity, snapshot)
+        synchronized(lock) {
+            entities.forEach { entity ->
+                val snapshot = pending.remove(entity.id) ?: return@forEach
+                removed += Entry(entity, snapshot)
+            }
         }
     }
 
     fun release() {
-        pending.values.forEach { backup.discard(it) }
-        pending.clear()
+        val dropped = synchronized(lock) { pending.values.toList().also { pending.clear() } }
+        dropped.forEach { backup.discard(it) }
     }
 
     suspend fun restoreAll(): Int {
         release()
-        val entries = ArrayList(removed)
-        removed.clear()
+        val entries = synchronized(lock) { ArrayList(removed).also { removed.clear() } }
         var restored = 0
         entries.forEach { entry ->
             val uri = backup.restore(entry.snapshot)
@@ -67,8 +70,8 @@ class SavedTrash(
 
     fun commit() {
         release()
-        removed.forEach { backup.discard(it.snapshot) }
-        removed.clear()
+        val gone = synchronized(lock) { ArrayList(removed).also { removed.clear() } }
+        gone.forEach { backup.discard(it.snapshot) }
     }
 
     companion object {

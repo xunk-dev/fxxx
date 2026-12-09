@@ -69,8 +69,9 @@ internal class ViewerSavedDelete(
     }
 
     fun commit() {
-        stack.forEach { backup.discard(it.snapshot) }
+        val dropped = stack.toList()
         stack.clear()
+        dropped.forEach { backup.discard(it.snapshot) }
         waiting?.let { backup.discard(it.snapshot) }
         waiting = null
     }

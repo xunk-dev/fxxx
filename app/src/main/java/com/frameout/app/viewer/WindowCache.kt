@@ -13,11 +13,13 @@ internal class WindowCache<V : Any>(
     private var used = 0L
 
     val usedBytes: Long get() = used
-    val size: Int get() = slots.size
+    val size: Int get() = synchronized(this) { slots.size }
 
+    @Synchronized
     fun contains(id: Long) = id in slots
     fun wants(id: Long) = ranks.containsKey(id)
 
+    @Synchronized
     fun take(id: Long, tag: Any?): V? {
         val slot = slots.remove(id) ?: return null
         used -= slot.bytes
@@ -26,11 +28,13 @@ internal class WindowCache<V : Any>(
         return null
     }
 
+    @Synchronized
     fun setWindow(ids: List<Long>) {
         ranks = ids.withIndex().associate { it.value to it.index }
         slots.keys.filter { it !in ranks }.forEach { remove(it) }
     }
 
+    @Synchronized
     fun put(id: Long, tag: Any?, value: V): Boolean {
         val bytes = sizeOf(value)
         if (bytes > maxEntryBytes || bytes > budgetBytes) { drop(value); return false }
@@ -46,10 +50,12 @@ internal class WindowCache<V : Any>(
         return true
     }
 
+    @Synchronized
     fun clear() = slots.keys.toList().forEach { remove(it) }
 
     private fun rankOf(id: Long) = ranks[id] ?: ranks.size
 
+    @Synchronized
     private fun remove(id: Long) {
         val slot = slots.remove(id) ?: return
         used -= slot.bytes

@@ -21,6 +21,7 @@ import com.frameout.app.home.HomeActions
 import com.frameout.app.home.HomeScreen
 import com.frameout.app.library.LibraryScreen
 import com.frameout.app.picker.PickerScreen
+import com.frameout.app.settings.AdvancedSettingsScreen
 import com.frameout.app.settings.SettingsScreen
 import com.frameout.app.trim.TrimScreen
 import com.frameout.app.viewer.ViewerScreen
@@ -114,9 +115,10 @@ internal fun RouteContent(
                     onOpenSavedImage = { savedId -> navigate(AppRoute.SavedViewer(savedId)) }
                 )
             },
-            settings = { SettingsScreen(onBack = { replaceWith(AppRoute.Home) }, onAbout = { navigate(AppRoute.About) }) }
+            settings = { SettingsScreen(onBack = { replaceWith(AppRoute.Home) }, onAbout = { navigate(AppRoute.About) }, onAdvanced = { navigate(AppRoute.Advanced) }) }
         )
         AppRoute.About -> AboutScreen(back)
+        AppRoute.Advanced -> AdvancedSettingsScreen(back)
         AppRoute.Picker -> PickerScreen({ uris ->
             scope.launch {
                 val outcome = IncomingStill.process(app, uris)

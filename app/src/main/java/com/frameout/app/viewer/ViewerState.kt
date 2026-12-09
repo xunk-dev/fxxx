@@ -53,7 +53,8 @@ data class ViewerState(
     val unsaved: Int = 0,
     val leavePrompt: Boolean = false,
     val bitmapTinted: Boolean = true,
-    val bitmapShapesBaked: Boolean = true
+    val bitmapShapesBaked: Boolean = true,
+    val bitmapTextsBaked: Boolean = true
 ) {
     val stillMode: Boolean
         get() = !savedMode && snapshotProject != -1L && current?.projectId == snapshotProject

@@ -1,7 +1,6 @@
 package com.frameout.app.settings
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +41,6 @@ import com.frameout.app.billing.rememberProGate
 import com.frameout.app.PreferredFrameTheme
 import com.frameout.app.library.IconButtonBox
 import com.frameout.core.prefs.AppPrefs
-import com.frameout.core.util.DiagLog
 import com.frameout.core.util.FrameStrings
 import com.frameout.core.util.ModeStrings
 import com.frameout.designsystem.a11y.screenHeading
@@ -54,7 +52,7 @@ import com.frameout.designsystem.theme.frameAmbientGlow
 import com.frameout.designsystem.theme.frameRailPadding
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit = {}, onAdvanced: () -> Unit = {}) {
     val context = LocalContext.current
     val prefs = (context.applicationContext as FrameOutApp).container.prefs
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -68,7 +66,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit = {}) {
     val extract by prefs.extractMode.collectAsState()
     val folder by prefs.saveFolderUri.collectAsState()
     val exportFolder by prefs.exportFolderUri.collectAsState()
-    PreferredFrameTheme { SettingsContent(context, prefs, onBack, onAbout, SettingsValues(theme, lang, format, autoSave, datePolicy, extract, folder, exportFolder)) }
+    PreferredFrameTheme { SettingsContent(context, prefs, onBack, onAbout, onAdvanced, SettingsValues(theme, lang, format, autoSave, datePolicy, extract, folder, exportFolder)) }
 }
 
 internal data class SettingsValues(
@@ -76,7 +74,7 @@ internal data class SettingsValues(
 )
 
 @Composable
-private fun SettingsContent(context: Context, prefs: AppPrefs, onBack: () -> Unit, onAbout: () -> Unit, v: SettingsValues) {
+private fun SettingsContent(context: Context, prefs: AppPrefs, onBack: () -> Unit, onAbout: () -> Unit, onAdvanced: () -> Unit, v: SettingsValues) {
     val colors = FrameTheme.colors
     var sheet by remember { mutableStateOf<SettingsSheet?>(null) }
     val pickFolder = rememberFolderPicker(prefs)
@@ -99,7 +97,7 @@ private fun SettingsContent(context: Context, prefs: AppPrefs, onBack: () -> Uni
             ExportSettings(prefs, folderText, exportFolderText, v, { sheet = SettingsSheet.Format }, { sheet = SettingsSheet.Folder })
             ExtractionSettings(prefs, v.extract) { sheet = SettingsSheet.Mode }
             OcrSettings()
-            MoreSettings(context, prefs, v.datePolicy, onAbout)
+            MoreSettings(onAdvanced, onAbout)
             Spacer(Modifier.height(120.dp))
         }
         }
@@ -147,6 +145,7 @@ private fun AppearanceSettings(prefs: AppPrefs, theme: String, lang: String, onL
 @Composable
 private fun ExportSettings(prefs: AppPrefs, folderText: String, exportFolderText: String, v: SettingsValues, onFormat: () -> Unit, onFolder: () -> Unit) {
     val lossless = com.frameout.core.storage.ImageFormat.fromKey(v.format).lossless
+    val keepLocation by prefs.keepLocation.collectAsState()
     SettingsSection(FrameStrings.export()) {
         SettingsCard {
             NavRow(FrameIconsExtra.ImageFormat, FrameStrings.format(), value = FrameStrings.settingValue(v.format), onClick = onFormat)
@@ -166,60 +165,28 @@ private fun ExportSettings(prefs: AppPrefs, folderText: String, exportFolderText
             )
             SettingsDivider()
             ToggleRow(FrameIconsExtra.AutoSave, FrameStrings.autoSave(), FrameStrings.autoSaveHint(), v.autoSave, hintLines = 1) { prefs.setAutoSave(it) }
+            SettingsDivider()
+            DatePolicyRow(prefs, v.datePolicy)
+            SettingsDivider()
+            ToggleRow(FrameIconsExtra.Location, FrameStrings.keepLocation(), FrameStrings.keepLocationHint(), keepLocation, hintLines = 1) { prefs.setKeepLocation(it) }
         }
     }
 }
 
 @Composable
-private fun MoreSettings(context: Context, prefs: AppPrefs, datePolicy: String, onAbout: () -> Unit) {
-    val keepLocation by prefs.keepLocation.collectAsState()
-    var expanded by rememberSaveable { mutableStateOf(false) }
+private fun MoreSettings(onAdvanced: () -> Unit, onAbout: () -> Unit) {
+    SettingsSection(FrameStrings.settingsGroupNotifications()) {
+        SettingsCard { NudgeSettings() }
+    }
     Column(Modifier.padding(top = 24.dp)) {
         SettingsCard {
-            MoreHeaderRow(expanded) { expanded = !expanded }
-            if (expanded) {
-                SettingsDivider()
-                DatePolicyRow(prefs, datePolicy)
-                SettingsDivider()
-                ToggleRow(FrameIconsExtra.Location, FrameStrings.keepLocation(), FrameStrings.keepLocationHint(), keepLocation, hintLines = 1) { prefs.setKeepLocation(it) }
-                SettingsDivider()
-                VolumeNavSettings(prefs)
-                SettingsDivider()
-                TrimGuideSettings(prefs)
-                SettingsDivider()
-                HomeGuideSettings(prefs)
-                SettingsDivider()
-                if (BuildConfig.DEBUG) {
-                    DebugShotSettings(prefs)
-                    SettingsDivider()
-                }
-                NudgeSettings()
-                AdSettings()
-                SettingsDivider()
-                DiagnosticsSettings(context)
-            }
-            SettingsDivider()
-            NavRow(FrameIcons.Info, ModeStrings.about(), value = BuildConfig.VERSION_NAME, monoValue = true, onClick = onAbout)
+            NavRow(FrameIcons.Tools, FrameStrings.settingsAdvanced(), hint = FrameStrings.settingsAdvancedHint(), hintLines = 1, onClick = onAdvanced)
         }
     }
-}
-
-@Composable
-private fun MoreHeaderRow(expanded: Boolean, onToggle: () -> Unit) {
-    val colors = FrameTheme.colors
-    Row(
-        Modifier.fillMaxWidth().frameClickable { onToggle() }.padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        SettingsIconTile(FrameIconsExtra.More, expanded)
-        FrameText(FrameStrings.more(), style = rowTitleStyle(), modifier = Modifier.weight(1f))
-        androidx.compose.foundation.Image(
-            androidx.compose.ui.res.painterResource(FrameIconsExtra.Chevron),
-            null,
-            Modifier.size(18.dp).rotate(if (expanded) 90f else 0f),
-            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(colors.onSurfaceVariant)
-        )
+    Column(Modifier.padding(top = 24.dp)) {
+        SettingsCard {
+            NavRow(FrameIcons.Info, ModeStrings.about(), value = BuildConfig.VERSION_NAME, monoValue = true, onClick = onAbout)
+        }
     }
 }
 
@@ -251,18 +218,6 @@ private fun ExtractionSettings(prefs: AppPrefs, extract: String, onMode: () -> U
                 SettingsDivider()
                 ToggleRow(FrameIconsExtra.Duplicate, FrameStrings.skipDuplicatesTitle(), ModeStrings.helpDuplicates(), skipDuplicates, locked) { gateSkip(it) { prefs.setSkipDuplicates(it) } }
             }
-        }
-    }
-}
-
-@Composable
-private fun DiagnosticsSettings(context: Context) {
-    NavRow(FrameIcons.Share, FrameStrings.exportLog(), hint = FrameStrings.diagHint(), hintLines = 1) {
-        runCatching {
-            val file = DiagLog.export(context)
-            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_STREAM, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-            context.startActivity(Intent.createChooser(send, FrameStrings.exportLog()))
         }
     }
 }

@@ -7,6 +7,7 @@ sealed class AppRoute {
     data object Library : AppRoute()
     data object Settings : AppRoute()
     data object About : AppRoute()
+    data object Advanced : AppRoute()
     data object Picker : AppRoute()
     data class Trim(val uri: Uri) : AppRoute()
     data class Extracting(val projectId: Long) : AppRoute()

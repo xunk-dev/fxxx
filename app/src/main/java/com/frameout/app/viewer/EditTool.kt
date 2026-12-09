@@ -166,7 +166,7 @@ private fun ViewerState.sideInsetTarget(): Dp {
 internal fun ViewerState.transform() = Transform(scale, offsetX, offsetY)
 
 internal fun ViewerState.previewFilter(): ColorFilter? {
-    if (!tool.isColorTool || bitmapTinted) return null
+    if (bitmapTinted) return null
     val neutral = !draft.adjusted && !draft.filtered
     if (neutral) return null
     return ColorFilter.colorMatrix(
