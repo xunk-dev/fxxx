@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">गाइड फिर से देखें</string>
     <string name="setting_trim_guide_hint">ट्रिम स्क्रीन का त्वरित टूर दोबारा दिखाएं।</string>
     <string name="pro_device_id">डिवाइस आईडी</string>
+    <string name="about_group_about">ऐप के बारे में</string>
+    <string name="about_group_legal">कानूनी</string>
+    <string name="about_group_support">सहायता</string>
+    <string name="about_offline_sub">सब कुछ आपके डिवाइस पर प्रोसेस होता है</string>
+    <string name="about_pro_sub">Google Play के माध्यम से खरीदारी</string>
+    <string name="settings_advanced">उन्नत</string>
+    <string name="settings_advanced_hint">नियंत्रण, गाइड, गोपनीयता और डायग्नोस्टिक</string>
+    <string name="settings_group_controls">नियंत्रण और गाइड</string>
+    <string name="settings_group_frames">सहेजे गए फ़्रेम</string>
+    <string name="settings_group_notifications">सूचनाएँ</string>
+    <string name="settings_group_privacy">गोपनीयता और डायग्नोस्टिक</string>
 </resources>

@@ -1084,4 +1084,15 @@
     <string name="setting_trim_guide">Rivedi la guida</string>
     <string name="setting_trim_guide_hint">Mostra di nuovo il tour rapido della schermata di ritaglio.</string>
     <string name="pro_device_id">ID dispositivo</string>
+    <string name="about_group_about">Informazioni</string>
+    <string name="about_group_legal">Note legali</string>
+    <string name="about_group_support">Assistenza</string>
+    <string name="about_offline_sub">Tutto viene elaborato sul tuo dispositivo</string>
+    <string name="about_pro_sub">Acquisti tramite Google Play</string>
+    <string name="settings_advanced">Avanzate</string>
+    <string name="settings_advanced_hint">Controlli, guide, privacy e diagnostica</string>
+    <string name="settings_group_controls">Controlli e guide</string>
+    <string name="settings_group_frames">Fotogrammi salvati</string>
+    <string name="settings_group_notifications">Notifiche</string>
+    <string name="settings_group_privacy">Privacy e diagnostica</string>
 </resources>

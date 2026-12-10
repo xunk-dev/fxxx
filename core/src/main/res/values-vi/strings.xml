@@ -1078,4 +1078,15 @@
     <string name="setting_trim_guide">Xem lại hướng dẫn</string>
     <string name="setting_trim_guide_hint">Hiện lại phần giới thiệu nhanh của màn hình cắt.</string>
     <string name="pro_device_id">ID thiết bị</string>
+    <string name="about_group_about">Giới thiệu</string>
+    <string name="about_group_legal">Pháp lý</string>
+    <string name="about_group_support">Hỗ trợ</string>
+    <string name="about_offline_sub">Mọi thứ được xử lý trên thiết bị của bạn</string>
+    <string name="about_pro_sub">Mua hàng qua Google Play</string>
+    <string name="settings_advanced">Nâng cao</string>
+    <string name="settings_advanced_hint">Điều khiển, hướng dẫn, quyền riêng tư và chẩn đoán</string>
+    <string name="settings_group_controls">Điều khiển và hướng dẫn</string>
+    <string name="settings_group_frames">Khung hình đã lưu</string>
+    <string name="settings_group_notifications">Thông báo</string>
+    <string name="settings_group_privacy">Quyền riêng tư và chẩn đoán</string>
 </resources>

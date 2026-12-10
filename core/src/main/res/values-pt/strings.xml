@@ -1084,4 +1084,15 @@
     <string name="setting_trim_guide">Rever o guia</string>
     <string name="setting_trim_guide_hint">Mostrar novamente o tour rápido da tela de corte.</string>
     <string name="pro_device_id">ID do dispositivo</string>
+    <string name="about_group_about">Sobre</string>
+    <string name="about_group_legal">Legal</string>
+    <string name="about_group_support">Suporte</string>
+    <string name="about_offline_sub">Tudo é processado no seu dispositivo</string>
+    <string name="about_pro_sub">Compras pelo Google Play</string>
+    <string name="settings_advanced">Avançado</string>
+    <string name="settings_advanced_hint">Controles, guias, privacidade e diagnóstico</string>
+    <string name="settings_group_controls">Controles e guias</string>
+    <string name="settings_group_frames">Quadros salvos</string>
+    <string name="settings_group_notifications">Notificações</string>
+    <string name="settings_group_privacy">Privacidade e diagnóstico</string>
 </resources>

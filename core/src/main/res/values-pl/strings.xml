@@ -1087,4 +1087,15 @@
     <string name="setting_trim_guide">Pokaż przewodnik ponownie</string>
     <string name="setting_trim_guide_hint">Wyświetl ponownie krótki przewodnik po ekranie przycinania.</string>
     <string name="pro_device_id">ID urządzenia</string>
+    <string name="about_group_about">O aplikacji</string>
+    <string name="about_group_legal">Informacje prawne</string>
+    <string name="about_group_support">Pomoc</string>
+    <string name="about_offline_sub">Wszystko jest przetwarzane na Twoim urządzeniu</string>
+    <string name="about_pro_sub">Zakupy przez Google Play</string>
+    <string name="settings_advanced">Zaawansowane</string>
+    <string name="settings_advanced_hint">Sterowanie, przewodniki, prywatność i diagnostyka</string>
+    <string name="settings_group_controls">Sterowanie i przewodniki</string>
+    <string name="settings_group_frames">Zapisane klatki</string>
+    <string name="settings_group_notifications">Powiadomienia</string>
+    <string name="settings_group_privacy">Prywatność i diagnostyka</string>
 </resources>

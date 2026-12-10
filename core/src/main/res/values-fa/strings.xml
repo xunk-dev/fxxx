@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">نمایش دوباره راهنما</string>
     <string name="setting_trim_guide_hint">تور سریع صفحه برش را دوباره نشان بده.</string>
     <string name="pro_device_id">شناسه دستگاه</string>
+    <string name="about_group_about">درباره</string>
+    <string name="about_group_legal">حقوقی</string>
+    <string name="about_group_support">پشتیبانی</string>
+    <string name="about_offline_sub">همه‌چیز روی دستگاه شما پردازش می‌شود</string>
+    <string name="about_pro_sub">خرید از طریق Google Play</string>
+    <string name="settings_advanced">پیشرفته</string>
+    <string name="settings_advanced_hint">کنترل‌ها، راهنماها، حریم خصوصی و عیب‌یابی</string>
+    <string name="settings_group_controls">کنترل‌ها و راهنماها</string>
+    <string name="settings_group_frames">فریم‌های ذخیره‌شده</string>
+    <string name="settings_group_notifications">اعلان‌ها</string>
+    <string name="settings_group_privacy">حریم خصوصی و عیب‌یابی</string>
 </resources>

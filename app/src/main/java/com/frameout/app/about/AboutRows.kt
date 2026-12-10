@@ -42,7 +42,6 @@ internal class AboutRowSpec(
     val onClick: () -> Unit
 )
 
-/** Translucent card fill. Falls back to a solid container when glass is disabled (power saver, reduce transparency). */
 @Composable
 internal fun Modifier.aboutGlass(shape: Shape): Modifier {
     val colors = FrameTheme.colors
@@ -58,7 +57,6 @@ internal fun Modifier.aboutGlass(shape: Shape): Modifier {
     return this.clip(shape).background(fill).border(1.dp, frameHairline(), shape)
 }
 
-/** One glass group of rows separated by hairlines. Icons are bare: no badge, no circle. */
 @Composable
 internal fun AboutGroup(label: String, rows: List<AboutRowSpec>, modifier: Modifier = Modifier) {
     if (rows.isEmpty()) return

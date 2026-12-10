@@ -111,7 +111,6 @@ internal fun TextOverlay(input: TextOverlayInput, transform: Transform, modifier
     }
 }
 
-/** Draws the draft texts without gestures, so they stay visible while the bitmap is re-rendered after leaving the text tool. */
 @Composable
 internal fun TextStaticLayer(input: TextOverlayInput, transform: Transform, modifier: Modifier = Modifier) {
     Canvas(modifier.fillMaxSize()) { drawTexts(input, transform) }

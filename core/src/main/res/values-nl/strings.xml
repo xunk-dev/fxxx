@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">Gids opnieuw tonen</string>
     <string name="setting_trim_guide_hint">Toon de korte rondleiding van het knipscherm opnieuw.</string>
     <string name="pro_device_id">Apparaat-ID</string>
+    <string name="about_group_about">Over</string>
+    <string name="about_group_legal">Juridisch</string>
+    <string name="about_group_support">Ondersteuning</string>
+    <string name="about_offline_sub">Alles wordt op je apparaat verwerkt</string>
+    <string name="about_pro_sub">Aankopen via Google Play</string>
+    <string name="settings_advanced">Geavanceerd</string>
+    <string name="settings_advanced_hint">Bediening, gidsen, privacy en diagnostiek</string>
+    <string name="settings_group_controls">Bediening en gidsen</string>
+    <string name="settings_group_frames">Opgeslagen frames</string>
+    <string name="settings_group_notifications">Meldingen</string>
+    <string name="settings_group_privacy">Privacy en diagnostiek</string>
 </resources>

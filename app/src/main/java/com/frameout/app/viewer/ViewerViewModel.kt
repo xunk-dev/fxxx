@@ -237,7 +237,6 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    /** Snapshot first: a cancelled prefetch's finally block removes itself from [inFlight] while we iterate. */
     internal fun cancelInFlight() {
         val jobs = inFlight.values.toList()
         inFlight.clear()

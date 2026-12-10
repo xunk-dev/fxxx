@@ -1078,4 +1078,15 @@
     <string name="setting_trim_guide">ガイドをもう一度見る</string>
     <string name="setting_trim_guide_hint">トリミング画面のクイックツアーをもう一度表示します。</string>
     <string name="pro_device_id">デバイスID</string>
+    <string name="about_group_about">アプリについて</string>
+    <string name="about_group_legal">法的情報</string>
+    <string name="about_group_support">サポート</string>
+    <string name="about_offline_sub">すべての処理はお使いのデバイス上で行われます</string>
+    <string name="about_pro_sub">購入は Google Play 経由です</string>
+    <string name="settings_advanced">詳細設定</string>
+    <string name="settings_advanced_hint">操作、ガイド、プライバシー、診断</string>
+    <string name="settings_group_controls">操作とガイド</string>
+    <string name="settings_group_frames">保存したフレーム</string>
+    <string name="settings_group_notifications">通知</string>
+    <string name="settings_group_privacy">プライバシーと診断</string>
 </resources>

@@ -23,7 +23,6 @@ import com.frameout.designsystem.icons.FrameIconsExtra
 import com.frameout.designsystem.theme.FrameShapes
 import com.frameout.designsystem.theme.FrameTheme
 
-/** Terms and privacy rows. Each gets its own icon (they used to share one link icon). */
 internal fun legalRows(context: Context): List<AboutRowSpec> = buildList {
     if (BuildConfig.TERMS_URL.isNotBlank()) {
         add(AboutRowSpec(FrameIconsExtra.Pdf, ProStrings.terms()) { openLegalLink(context, BuildConfig.TERMS_URL) })

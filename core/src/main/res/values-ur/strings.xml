@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">گائیڈ دوبارہ دیکھیں</string>
     <string name="setting_trim_guide_hint">ٹرم اسکرین کا فوری ٹور دوبارہ دکھائیں۔</string>
     <string name="pro_device_id">ڈیوائس آئی ڈی</string>
+    <string name="about_group_about">ایپ کے بارے میں</string>
+    <string name="about_group_legal">قانونی</string>
+    <string name="about_group_support">معاونت</string>
+    <string name="about_offline_sub">سب کچھ آپ کے آلے پر پروسیس ہوتا ہے</string>
+    <string name="about_pro_sub">Google Play کے ذریعے خریداری</string>
+    <string name="settings_advanced">جدید</string>
+    <string name="settings_advanced_hint">کنٹرولز، گائیڈز، رازداری اور تشخیص</string>
+    <string name="settings_group_controls">کنٹرولز اور گائیڈز</string>
+    <string name="settings_group_frames">محفوظ کردہ فریمز</string>
+    <string name="settings_group_notifications">اطلاعات</string>
+    <string name="settings_group_privacy">رازداری اور تشخیص</string>
 </resources>

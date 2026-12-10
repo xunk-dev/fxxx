@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">Ipakita muli ang gabay</string>
     <string name="setting_trim_guide_hint">Ipakitang muli ang mabilis na tour ng trim screen.</string>
     <string name="pro_device_id">Device ID</string>
+    <string name="about_group_about">Tungkol sa app</string>
+    <string name="about_group_legal">Legal</string>
+    <string name="about_group_support">Suporta</string>
+    <string name="about_offline_sub">Lahat ay pinoproseso sa iyong device</string>
+    <string name="about_pro_sub">Mga pagbili sa pamamagitan ng Google Play</string>
+    <string name="settings_advanced">Advanced</string>
+    <string name="settings_advanced_hint">Mga kontrol, gabay, privacy at diagnostics</string>
+    <string name="settings_group_controls">Mga kontrol at gabay</string>
+    <string name="settings_group_frames">Mga na-save na frame</string>
+    <string name="settings_group_notifications">Mga notification</string>
+    <string name="settings_group_privacy">Privacy at diagnostics</string>
 </resources>

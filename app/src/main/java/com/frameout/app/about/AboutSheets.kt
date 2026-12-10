@@ -55,10 +55,6 @@ internal enum class AboutInfo { Privacy, Pro }
 
 private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 
-/**
- * Translucent bottom sheet for the two long texts of the About screen.
- * The screen behind it is blurred by [AboutLayout] (Android 12+), so the fill can stay see-through.
- */
 @Composable
 internal fun AboutInfoSheet(info: AboutInfo?, onClose: () -> Unit) {
     val visible = info != null

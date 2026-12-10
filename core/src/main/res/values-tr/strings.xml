@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">Rehberi tekrar göster</string>
     <string name="setting_trim_guide_hint">Kırpma ekranının hızlı turunu yeniden göster.</string>
     <string name="pro_device_id">Cihaz kimliği</string>
+    <string name="about_group_about">Hakkında</string>
+    <string name="about_group_legal">Yasal</string>
+    <string name="about_group_support">Destek</string>
+    <string name="about_offline_sub">Her şey cihazınızda işlenir</string>
+    <string name="about_pro_sub">Google Play üzerinden satın alma</string>
+    <string name="settings_advanced">Gelişmiş</string>
+    <string name="settings_advanced_hint">Kontroller, rehberler, gizlilik ve tanılama</string>
+    <string name="settings_group_controls">Kontroller ve rehberler</string>
+    <string name="settings_group_frames">Kaydedilen kareler</string>
+    <string name="settings_group_notifications">Bildirimler</string>
+    <string name="settings_group_privacy">Gizlilik ve tanılama</string>
 </resources>

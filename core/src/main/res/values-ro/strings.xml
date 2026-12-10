@@ -1084,4 +1084,15 @@
     <string name="setting_trim_guide">Reia ghidul</string>
     <string name="setting_trim_guide_hint">Afișează din nou turul rapid al ecranului de tăiere.</string>
     <string name="pro_device_id">ID dispozitiv</string>
+    <string name="about_group_about">Despre</string>
+    <string name="about_group_legal">Informații legale</string>
+    <string name="about_group_support">Asistență</string>
+    <string name="about_offline_sub">Totul este procesat pe dispozitivul tău</string>
+    <string name="about_pro_sub">Achiziții prin Google Play</string>
+    <string name="settings_advanced">Avansat</string>
+    <string name="settings_advanced_hint">Comenzi, ghiduri, confidențialitate și diagnosticare</string>
+    <string name="settings_group_controls">Comenzi și ghiduri</string>
+    <string name="settings_group_frames">Cadre salvate</string>
+    <string name="settings_group_notifications">Notificări</string>
+    <string name="settings_group_privacy">Confidențialitate și diagnosticare</string>
 </resources>

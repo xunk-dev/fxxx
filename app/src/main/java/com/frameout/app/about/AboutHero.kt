@@ -105,7 +105,6 @@ private fun HeroTexts(enter: Float) {
     }
 }
 
-/** Soft red glow behind the whole screen (fixed, not scrolling) so translucent cards always have something to sit on. */
 @Composable
 internal fun Modifier.aboutAurora(): Modifier {
     val colors = FrameTheme.colors

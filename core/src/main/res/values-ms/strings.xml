@@ -1078,4 +1078,15 @@
     <string name="setting_trim_guide">Tunjuk panduan semula</string>
     <string name="setting_trim_guide_hint">Papar semula lawatan pantas skrin pemotongan.</string>
     <string name="pro_device_id">ID peranti</string>
+    <string name="about_group_about">Perihal</string>
+    <string name="about_group_legal">Perundangan</string>
+    <string name="about_group_support">Sokongan</string>
+    <string name="about_offline_sub">Semuanya diproses pada peranti anda</string>
+    <string name="about_pro_sub">Pembelian melalui Google Play</string>
+    <string name="settings_advanced">Lanjutan</string>
+    <string name="settings_advanced_hint">Kawalan, panduan, privasi dan diagnostik</string>
+    <string name="settings_group_controls">Kawalan dan panduan</string>
+    <string name="settings_group_frames">Bingkai disimpan</string>
+    <string name="settings_group_notifications">Pemberitahuan</string>
+    <string name="settings_group_privacy">Privasi dan diagnostik</string>
 </resources>

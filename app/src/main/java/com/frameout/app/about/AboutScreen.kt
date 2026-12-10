@@ -92,7 +92,6 @@ private fun AboutLayout(
 ) {
     val colors = FrameTheme.colors
     val context = LocalContext.current
-    // Android 12+: blur the page while a sheet is open so the translucent sheet reads as glass.
     val canBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
         !shouldDisableGlass(context, FrameTheme.glassIntensity, LocalSystemA11y.current.reduceTransparency)
     val blurRadius by animateDpAsState(if (info != null && canBlur) 14.dp else 0.dp, tween(240), label = "aboutBlur")
@@ -105,7 +104,6 @@ private fun AboutLayout(
                 .fillMaxWidth()
                 .then(if (blurRadius > 0.dp) Modifier.blur(blurRadius) else Modifier)
         ) {
-            // Fixed: stays in place while the content below scrolls.
             FrameTopBar(
                 title = if (showLicenses) ModeStrings.aboutLicensesTitle() else ModeStrings.about(),
                 onBack = if (showLicenses) onHideLicenses else onBack,

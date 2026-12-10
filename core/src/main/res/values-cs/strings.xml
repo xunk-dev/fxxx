@@ -1087,4 +1087,15 @@
     <string name="setting_trim_guide">Zobrazit průvodce znovu</string>
     <string name="setting_trim_guide_hint">Znovu zobrazit rychlou prohlídku obrazovky střihu.</string>
     <string name="pro_device_id">ID zařízení</string>
+    <string name="about_group_about">O aplikaci</string>
+    <string name="about_group_legal">Právní informace</string>
+    <string name="about_group_support">Podpora</string>
+    <string name="about_offline_sub">Vše se zpracovává ve vašem zařízení</string>
+    <string name="about_pro_sub">Nákupy přes Google Play</string>
+    <string name="settings_advanced">Pokročilé</string>
+    <string name="settings_advanced_hint">Ovládání, průvodci, soukromí a diagnostika</string>
+    <string name="settings_group_controls">Ovládání a průvodci</string>
+    <string name="settings_group_frames">Uložené snímky</string>
+    <string name="settings_group_notifications">Oznámení</string>
+    <string name="settings_group_privacy">Soukromí a diagnostika</string>
 </resources>

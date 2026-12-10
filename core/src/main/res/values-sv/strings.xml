@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">Visa guiden igen</string>
     <string name="setting_trim_guide_hint">Visa den snabba rundturen för klippskärmen igen.</string>
     <string name="pro_device_id">Enhets-ID</string>
+    <string name="about_group_about">Om appen</string>
+    <string name="about_group_legal">Juridisk information</string>
+    <string name="about_group_support">Support</string>
+    <string name="about_offline_sub">Allt bearbetas på din enhet</string>
+    <string name="about_pro_sub">Köp via Google Play</string>
+    <string name="settings_advanced">Avancerat</string>
+    <string name="settings_advanced_hint">Kontroller, guider, integritet och diagnostik</string>
+    <string name="settings_group_controls">Kontroller och guider</string>
+    <string name="settings_group_frames">Sparade bildrutor</string>
+    <string name="settings_group_notifications">Aviseringar</string>
+    <string name="settings_group_privacy">Integritet och diagnostik</string>
 </resources>

@@ -1081,4 +1081,15 @@
     <string name="setting_trim_guide">ڕێنمایی دووبارە نیشان بدە</string>
     <string name="setting_trim_guide_hint">گەشتی خێرای شاشەی بڕین دووبارە نیشان بدە.</string>
     <string name="pro_device_id">ناسنامەی ئامێر</string>
+    <string name="about_group_about">دەربارە</string>
+    <string name="about_group_legal">یاسایی</string>
+    <string name="about_group_support">پشتگیری</string>
+    <string name="about_offline_sub">هەموو شتێک لەسەر ئامێرەکەت پرۆسێس دەکرێت</string>
+    <string name="about_pro_sub">کڕین لە ڕێگەی Google Play</string>
+    <string name="settings_advanced">پێشکەوتوو</string>
+    <string name="settings_advanced_hint">کۆنترۆڵ، ڕێنمایی، نهێنێتی و دیاریکردنی کێشە</string>
+    <string name="settings_group_controls">کۆنترۆڵ و ڕێنمایی</string>
+    <string name="settings_group_frames">فرەیمە پاشەکەوتکراوەکان</string>
+    <string name="settings_group_notifications">ئاگادارکردنەوەکان</string>
+    <string name="settings_group_privacy">نهێنێتی و دیاریکردنی کێشە</string>
 </resources>

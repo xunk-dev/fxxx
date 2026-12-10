@@ -1084,4 +1084,15 @@
     <string name="setting_trim_guide">Revoir le guide</string>
     <string name="setting_trim_guide_hint">Afficher de nouveau la visite rapide de l’écran de découpe.</string>
     <string name="pro_device_id">ID de l\'appareil</string>
+    <string name="about_group_about">À propos</string>
+    <string name="about_group_legal">Mentions légales</string>
+    <string name="about_group_support">Assistance</string>
+    <string name="about_offline_sub">Tout est traité sur votre appareil</string>
+    <string name="about_pro_sub">Achats via Google Play</string>
+    <string name="settings_advanced">Avancé</string>
+    <string name="settings_advanced_hint">Commandes, guides, confidentialité et diagnostic</string>
+    <string name="settings_group_controls">Commandes et guides</string>
+    <string name="settings_group_frames">Images enregistrées</string>
+    <string name="settings_group_notifications">Notifications</string>
+    <string name="settings_group_privacy">Confidentialité et diagnostic</string>
 </resources>
