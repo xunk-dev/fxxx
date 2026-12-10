@@ -78,15 +78,7 @@ internal fun AboutInfoSheet(info: AboutInfo?, onClose: () -> Unit) {
 @Composable
 private fun SheetBody(info: AboutInfo, onClose: () -> Unit) {
     val colors = FrameTheme.colors
-    val context = LocalContext.current
-    val intensity = FrameTheme.glassIntensity
-    val solid = intensity == GlassIntensity.Off ||
-        shouldDisableGlass(context, intensity, LocalSystemA11y.current.reduceTransparency)
-    val fill = when {
-        solid -> colors.container
-        colors.isDark -> colors.container.copy(alpha = 0.66f)
-        else -> colors.surface.copy(alpha = 0.74f)
-    }
+    val fill = sheetFill()
     val (icon, tint, title, body) = when (info) {
         AboutInfo.Privacy -> SheetContent(FrameIconsExtra.Storage, colors.success, ModeStrings.aboutOfflineTitle(), ModeStrings.aboutOfflineBody())
         AboutInfo.Pro -> SheetContent(FrameIconsExtra.Sparkle, colors.primary, ModeStrings.aboutProTitle(), ModeStrings.aboutProBody())
@@ -107,27 +99,51 @@ private fun SheetBody(info: AboutInfo, onClose: () -> Unit) {
             Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp)
                 .background(colors.onSurface.copy(alpha = 0.28f), FrameShapes.pill)
         )
-        Row(
-            Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Image(painterResource(icon), null, Modifier.size(24.dp), colorFilter = ColorFilter.tint(tint))
-            FrameText(title, style = FrameTheme.typography.title, modifier = Modifier.weight(1f).screenHeading())
-        }
+        SheetHeader(icon, tint, title)
         FrameText(body, style = FrameTheme.typography.body, color = colors.onSurface.copy(alpha = 0.82f))
-        Box(
-            Modifier
-                .padding(top = 22.dp)
-                .fillMaxWidth()
-                .clip(FrameShapes.lg)
-                .background(colors.primary)
-                .frameClickable(onClick = onClose)
-                .padding(vertical = 14.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            FrameText(FrameStrings.done(), style = FrameTheme.typography.titleSmall, color = frameOnActive(), textAlign = TextAlign.Center)
-        }
+        SheetDoneButton(onClose)
+    }
+}
+
+@Composable
+private fun sheetFill(): Color {
+    val colors = FrameTheme.colors
+    val context = LocalContext.current
+    val intensity = FrameTheme.glassIntensity
+    val solid = intensity == GlassIntensity.Off ||
+        shouldDisableGlass(context, intensity, LocalSystemA11y.current.reduceTransparency)
+    return when {
+        solid -> colors.container
+        colors.isDark -> colors.container.copy(alpha = 0.66f)
+        else -> colors.surface.copy(alpha = 0.74f)
+    }
+}
+
+@Composable
+private fun SheetHeader(icon: Int, tint: Color, title: String) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Image(painterResource(icon), null, Modifier.size(24.dp), colorFilter = ColorFilter.tint(tint))
+        FrameText(title, style = FrameTheme.typography.title, modifier = Modifier.weight(1f).screenHeading())
+    }
+}
+
+@Composable
+private fun SheetDoneButton(onClose: () -> Unit) {
+    Box(
+        Modifier
+            .padding(top = 22.dp)
+            .fillMaxWidth()
+            .clip(FrameShapes.lg)
+            .background(FrameTheme.colors.primary)
+            .frameClickable(onClick = onClose)
+            .padding(vertical = 14.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        FrameText(FrameStrings.done(), style = FrameTheme.typography.titleSmall, color = frameOnActive(), textAlign = TextAlign.Center)
     }
 }
 

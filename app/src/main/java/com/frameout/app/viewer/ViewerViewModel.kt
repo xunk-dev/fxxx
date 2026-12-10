@@ -181,17 +181,10 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
         val edit = editHistory.current(frame.id)?.let(::fromEntity) ?: FrameEdit(frame.id)
         val ready = cache.take(frame.id, edit) ?: takeHandoff(frame.id, edit)
         val waiting = ready == null && inFlight.containsKey(frame.id)
-        val sharpPlaceholder = if (ready == null) {
-            EditedThumb.peekSharp(frame.fullPath, edit, screenPx) ?: neighborThumb(before, frame)
-        } else null
-        val placeholder = sharpPlaceholder ?: when {
-            ready != null -> null
-            edit.isIdentity -> placeholderFor(frame)
-            else -> withContext(Dispatchers.IO) { com.frameout.core.util.EditedThumb.load(frame.thumbnailPath ?: frame.fullPath, edit) }
-        }
+        val (placeholder, sharp) = resolvePlaceholder(frame, edit, ready, before)
         val kept = if (ready == null && before.current?.id == frame.id) old?.takeUnless { it.isRecycled } else null
         if (kept != null) _state.update { it.showing(frame, edit, kept, null, false) }
-        else _state.update { it.showing(frame, edit, ready, placeholder, sharpPlaceholder != null) }
+        else _state.update { it.showing(frame, edit, ready, placeholder, sharp) }
         if (kept == null) keepOrRecycle(before.current, before.edit, old, frame)
         retired?.takeUnless { it.isRecycled }?.recycle()
         retired = null
@@ -202,11 +195,24 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
             if (generation == loadGeneration) _state.update { if (it.current?.id == frame.id) it.withNeighbors(found) else it }
         }
         if (ready == null) launchWindow(frame, full = false)
-        if (ready == null && !loadMissing(frame, edit, waiting, placeholder, sharpPlaceholder != null, generation, neighbors)) return
+        if (ready == null && !loadMissing(frame, edit, waiting, placeholder, sharp, generation, neighbors)) return
         if (kept != null && _state.value.bitmap !== kept) kept.takeUnless { it.isRecycled }?.recycle()
         if (generation == loadGeneration) onReady?.invoke()
         launchWindow(frame)
         restoreDetections(frame, edit, generation)
+    }
+
+    private suspend fun resolvePlaceholder(frame: FrameEntity, edit: FrameEdit, ready: Bitmap?, before: ViewerState): Pair<Bitmap?, Boolean> {
+        val sharpPlaceholder = if (ready == null) {
+            EditedThumb.peekSharp(frame.fullPath, edit, screenPx) ?: neighborThumb(before, frame)
+        } else null
+        if (sharpPlaceholder != null) return sharpPlaceholder to true
+        val placeholder = when {
+            ready != null -> null
+            edit.isIdentity -> placeholderFor(frame)
+            else -> withContext(Dispatchers.IO) { com.frameout.core.util.EditedThumb.load(frame.thumbnailPath ?: frame.fullPath, edit) }
+        }
+        return placeholder to false
     }
 
     private suspend fun restoreDetections(frame: FrameEntity, edit: FrameEdit, generation: Long) {
